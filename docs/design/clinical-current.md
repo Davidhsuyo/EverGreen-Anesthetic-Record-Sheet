@@ -244,7 +244,7 @@ v2 初稿的橘色報頭讓表格下移 83px，違反「不增加捲動」。後
 ## 5. 程式修改
 
 - 新增 `<style id="eg-clinical-current">`：全部選擇器以 `:root body.eg-sheet[data-color-mode="ocean"]` 開頭，包在 `@media screen` 內。
-- 新增 `<script id="eg-clinical-current-chart">`：只在洋流模式調整圖表外框。
+- 新增 `<script id="eg-clinical-current-chart">`：調整圖表外框。原本只服務洋流；第一批風格主題加入後，改為一張多主題對照表，洋流的值不變（見 `signature-themes.md`）。
 - 新增 `<script id="eg-clinical-current-idstrip">`（v3）：
   - 只在洋流模式，於 `.sheet-masthead` 之後插入一個 `div.cc-idstrip`（`aria-hidden="true"`）。
   - **只讀**：讀取 `#patient-date` 的值與 `#sheet-id`、`#sheet-name` 的文字；只寫入自己建立的節點，不在 App 的元素上加任何屬性。
@@ -362,6 +362,7 @@ PDF 匯出是 `window.print()`。測試流程：觸發 `beforeprint`，切換為
 | **`:user-invalid` 錯誤樣式**（v1 已推送的版本也有） | 數字欄位沒有 `step`，瀏覽器把 12.4 kg、ISO 2.2% 判為 invalid，**正確的體重被顯示成紅色錯誤** | 移除；錯誤樣式只跟隨 App 的 `aria-invalid`，並以測試確認 12.4、2.2、37.4 不再標紅 |
 | v2 初稿橘色報頭 | 表格下移 83px | 壓縮後比原版更短（§4.8） |
 | 原版 PDF 按鈕特異度 bug | 想要黑色、實際橘色 | 修正 |
+| 洋流圖表 y 軸刻度色未生效（v1 起） | 程式中 `s.y.ticks.color = C.tick;` 被寫在同一行的 `//` 註解後面，從未執行；刻度一直是 Chart.js 預設 #666（白底 5.74:1） | 第二批主題（`signature-themes.md`）把圖表外框改為多主題對照表時修正，刻度改為設計值 #45463f（白底約 9.9:1）。只影響洋流圖表的刻度文字顏色 |
 | v3 識別條的列印規則寫在 `@media screen` 包裝內 | 巢狀的 `@media print` 永遠不成立，識別條（沒有樣式的 div）會**出現在 PDF 上** | 由列印測試發現；改放在包裝之外，並重測：列印與原版逐像素相同 |
 
 ## 11. 已知限制

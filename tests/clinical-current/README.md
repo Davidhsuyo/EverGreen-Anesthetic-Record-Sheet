@@ -24,6 +24,9 @@ python3 contrast.py
 # 6. 列印／PDF（PDF 匯出即 window.print()）：兩版各跑一次，比對 *_print.png 像素與 *_print.pdf 文字
 node harness.js baseline.html pb print ocean,earth,contrast
 node harness.js after.html    pa print ocean,earth,contrast
+# 8. 風格主題（夜航／瑞士／病歷簿／藍圖）：模式清單換成 dark,white,paper,linen 重跑 1–6
+#    主題之間切換的圖表選項（每一步等於該主題原生值、最後回到大地與原生相同、列印時為原值）
+node theme_switch.js after.html
 # 7. 病患識別條：未填/填入後的內容、切換模式移除與重建、列印隱藏、不改動病患欄位
 node idstrip.js after.html
 ```
