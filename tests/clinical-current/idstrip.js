@@ -1,0 +1,17 @@
+const { chromium } = require('playwright'); const fs=require('fs'),path=require('path');
+const CHART=fs.readFileSync('node_modules/chart.js/dist/chart.umd.js','utf8');
+(async()=>{const b=await chromium.launch(); const ctx=await b.newContext({viewport:{width:1600,height:900}});
+await ctx.addInitScript(()=>localStorage.setItem('eg-anes-ui-color-mode','ocean'));
+const p=await ctx.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(String(e)));
+await p.route('**/cdn.jsdelivr.net/**',r=>r.fulfill({contentType:'application/javascript',body:CHART}));
+await p.goto('file://'+path.resolve(process.argv[2]||'after.html')); await p.waitForTimeout(500);
+const s=()=>p.evaluate(()=>{const e=document.querySelector('.cc-idstrip');return e?e.textContent.split('　　')[0]:null});
+const out={initial:await s()};
+await p.evaluate(()=>document.body.classList.add('sheet-patient-open'));
+await p.fill('#patient-id','EG-2026-1206'); await p.fill('#patient-name','小豆 Mochi'); await p.fill('#patient-date','2026-12-06');
+await p.waitForTimeout(100); out.afterTyping=await s();
+await p.selectOption('#sheet-color-mode','earth'); await p.waitForTimeout(200); out.earth=await s(); out.earthCount=await p.locator('.cc-idstrip').count();
+await p.selectOption('#sheet-color-mode','ocean'); await p.waitForTimeout(200); out.backToOcean=await s();
+out.storedPatientUntouched=await p.evaluate(()=>[document.getElementById('patient-id').value,document.getElementById('patient-name').value]);
+out.printDisplay=await (async()=>{await p.emulateMedia({media:'print'});const d=await p.evaluate(()=>getComputedStyle(document.querySelector('.cc-idstrip')).display);await p.emulateMedia({media:'screen'});return d})();
+out.errors=errs; console.log(JSON.stringify(out,null,1)); await b.close();})();

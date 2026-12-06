@@ -21,6 +21,11 @@ node extras.js after.html xt
 node axe.js baseline.html after.html
 # 5. token 對比表
 python3 contrast.py
+# 6. 列印／PDF（PDF 匯出即 window.print()）：兩版各跑一次，比對 *_print.png 像素與 *_print.pdf 文字
+node harness.js baseline.html pb print ocean,earth,contrast
+node harness.js after.html    pa print ocean,earth,contrast
+# 7. 病患識別條：未填/填入後的內容、切換模式移除與重建、列印隱藏、不改動病患欄位
+node idstrip.js after.html
 ```
 
 其他主題的像素比對：分別以 baseline.html 與 after.html 執行 `shots` 再逐張比較。存檔列的即時時鐘（約 x 1270–1350、y 85–100 @1600）每次都會不同，應排除。

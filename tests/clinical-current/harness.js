@@ -95,6 +95,22 @@ async function dl(page, fn) {
         await ctx.close();
       }
     }
+  } else if (what === 'print') {
+    // PDF export is window.print(): fire beforeprint, switch to print media, capture, restore.
+    for (const m of modes) {
+      const { ctx, page, errors } = await open(browser, m, 1600, 900);
+      await seed(page);
+      await page.evaluate(()=>window.scrollTo(0,0));
+      await page.evaluate(()=>window.dispatchEvent(new Event('beforeprint')));
+      await page.emulateMedia({ media:'print' });
+      await page.waitForTimeout(400);
+      await page.screenshot({ path: `${outDir}/${m}_print.png`, fullPage:true });
+      const pdf = await page.pdf({ format:'A4', printBackground:true });
+      fs.writeFileSync(`${outDir}/${m}_print.pdf`, pdf);
+      const info = await page.evaluate(()=>({ text: document.body.innerText.length, strips: [...document.querySelectorAll('.cc-idstrip')].filter(e=>getComputedStyle(e).display!=='none').length }));
+      fs.writeFileSync(`${outDir}/${m}_print.json`, JSON.stringify({...info, errors},null,1));
+      await ctx.close();
+    }
   } else if (what === 'func') {
     const out = {};
     for (const m of modes) {
