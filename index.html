@@ -4618,10 +4618,14 @@ function loadFromJSON(event) {
 
 <style id="eg-color-modes">
 @media screen {
-  body.eg-sheet[data-color-mode="ocean"] {--eg-outer:#d4dedc;--eg-field:#f3f7f6;--eg-paper:#eaf0ee;--eg-panel:#dfe8e5;--eg-rule:#7d928d;--eg-muted:#46615a;--eg-text:#233c35}
-  body.eg-sheet[data-color-mode="ocean"] :is(.sheet-masthead,.sheet-monitorbar) {border-top-color:#456d63;border-bottom-color:#456d63}
-  body.eg-sheet[data-color-mode="ocean"] .input-panel {border-left-color:#456d63}
+  body.eg-sheet[data-color-mode="ocean"] {--eg-outer:#e5e1d9;--eg-field:#fffdf8;--eg-paper:#faf7f0;--eg-panel:#f1eadd;--eg-rule:#978979;--eg-muted:#5e5549;--eg-text:#191816}
+  body.eg-sheet[data-color-mode="ocean"] :is(.sheet-masthead,.sheet-monitorbar) {border-top-color:#f56624;border-bottom-color:#f56624}
+  body.eg-sheet[data-color-mode="ocean"] .input-panel {border-left-color:#f56624}
 
+  body.eg-sheet[data-color-mode="ocean"] .sheet-wordmark strong {color:#b54313}
+  body.eg-sheet[data-color-mode="ocean"] :is(.btn-add,.btn-export-pdf,.sheet-rail-nav button[aria-current],.page-btn.active,.eg-wt-basis-btn.active) {background:#f56624!important;color:#191816!important;border-color:#f56624!important}
+  body.eg-sheet[data-color-mode="ocean"] .sheet-rail-nav button[aria-current] small {color:#191816}
+  body.eg-sheet[data-color-mode="ocean"] #sheet-color-mode {border-color:#b54313}
   body.eg-sheet[data-color-mode="softgray"] {--eg-outer:#dedfdb;--eg-field:#f6f6f3;--eg-paper:#efefeb;--eg-panel:#e6e7e2;--eg-rule:#858780;--eg-muted:#555850;--eg-text:#2d302b}
   body.eg-sheet[data-color-mode="paper"] {--eg-outer:#e5e0d6;--eg-field:#faf7f0;--eg-paper:#f5f0e7;--eg-panel:#ece6dc;--eg-rule:#91877a;--eg-muted:#5d564b;--eg-text:#342f29}
   body.eg-sheet[data-color-mode="coolgray"] {--eg-outer:#dce0e2;--eg-field:#f5f7f7;--eg-paper:#eceff0;--eg-panel:#e2e7e8;--eg-rule:#7e898c;--eg-muted:#4f5b5e;--eg-text:#293438}
