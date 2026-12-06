@@ -6,8 +6,8 @@ const opts=p=>p.evaluate(()=>{const c=charts[0],s=c.options.scales,l=c.options.p
  const open=async m=>{const ctx=await b.newContext({viewport:{width:1600,height:900}}); await ctx.addInitScript(x=>localStorage.setItem('eg-anes-ui-color-mode',x),m);
    const p=await ctx.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(String(e))); await p.route('**/cdn.jsdelivr.net/**',r=>r.fulfill({contentType:'application/javascript',body:CHART}));
    await p.goto('file://'+path.resolve(html)); await p.waitForTimeout(500); return {ctx,p,errs};};
- for (const m of ['earth','ocean','dark','white','paper','linen']) { const {ctx,p}=await open(m); out['native_'+m]=await opts(p); await ctx.close(); }
- const {ctx,p,errs}=await open('ocean'); const seq=['dark','white','paper','linen','ocean','classic','dark','earth'];
+ for (const m of ['earth','ocean','dark','white','paper','linen','warmgray','coolgray','greige','softgray','parchment','dimgray']) { const {ctx,p}=await open(m); out['native_'+m]=await opts(p); await ctx.close(); }
+ const {ctx,p,errs}=await open('ocean'); const seq=['dark','white','paper','linen','warmgray','coolgray','greige','softgray','parchment','dimgray','ocean','classic','dimgray','earth'];
  const steps=[];
  for (const m of seq){ await p.selectOption('#sheet-color-mode',m); await p.waitForTimeout(150); const o=await opts(p);
    const nat=out['native_'+m]; steps.push([m, nat? o===nat : '(no native)']); out['seq_'+m]=o; }

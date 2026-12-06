@@ -1,7 +1,7 @@
 const { chromium } = require('playwright'); const fs=require('fs'),path=require('path');
 const CHART=fs.readFileSync('node_modules/chart.js/dist/chart.umd.js','utf8');
 (async()=>{const b=await chromium.launch();
-for (const m of ['dark','white','paper','linen']) {
+for (const m of (process.env.MODES||'dark,white,paper,linen,warmgray,coolgray,greige,softgray,parchment,dimgray').split(',')) {
  const ctx=await b.newContext({viewport:{width:1600,height:900}}); await ctx.addInitScript(x=>localStorage.setItem('eg-anes-ui-color-mode',x),m);
  const p=await ctx.newPage(); await p.route('**/cdn.jsdelivr.net/**',r=>r.fulfill({contentType:'application/javascript',body:CHART}));
  await p.goto('file://'+path.resolve('after.html')); await p.waitForTimeout(500);
