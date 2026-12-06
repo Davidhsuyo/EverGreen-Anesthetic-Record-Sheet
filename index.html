@@ -4618,15 +4618,25 @@ function loadFromJSON(event) {
 
 <style id="eg-color-modes">
 @media screen {
+  body.eg-sheet[data-color-mode="ocean"] {--eg-outer:#d4dedc;--eg-field:#f3f7f6;--eg-paper:#eaf0ee;--eg-panel:#dfe8e5;--eg-rule:#7d928d;--eg-muted:#46615a;--eg-text:#233c35}
+  body.eg-sheet[data-color-mode="ocean"] :is(.sheet-masthead,.sheet-monitorbar) {border-top-color:#456d63;border-bottom-color:#456d63}
+  body.eg-sheet[data-color-mode="ocean"] .input-panel {border-left-color:#456d63}
+
+  body.eg-sheet[data-color-mode="softgray"] {--eg-outer:#dedfdb;--eg-field:#f6f6f3;--eg-paper:#efefeb;--eg-panel:#e6e7e2;--eg-rule:#858780;--eg-muted:#555850;--eg-text:#2d302b}
+  body.eg-sheet[data-color-mode="paper"] {--eg-outer:#e5e0d6;--eg-field:#faf7f0;--eg-paper:#f5f0e7;--eg-panel:#ece6dc;--eg-rule:#91877a;--eg-muted:#5d564b;--eg-text:#342f29}
+  body.eg-sheet[data-color-mode="coolgray"] {--eg-outer:#dce0e2;--eg-field:#f5f7f7;--eg-paper:#eceff0;--eg-panel:#e2e7e8;--eg-rule:#7e898c;--eg-muted:#4f5b5e;--eg-text:#293438}
+  body.eg-sheet[data-color-mode="warmgray"] {--eg-outer:#ddd8d1;--eg-field:#f6f3ee;--eg-paper:#eeebe5;--eg-panel:#e4dfd7;--eg-rule:#8d8376;--eg-muted:#5c5449;--eg-text:#332e27}
+  body.eg-sheet[data-color-mode="linen"] {--eg-outer:#e1dccf;--eg-field:#f8f5ec;--eg-paper:#f0ecdf;--eg-panel:#e6e0d1;--eg-rule:#918674;--eg-muted:#605647;--eg-text:#383024}
+  body.eg-sheet[data-color-mode="greige"] {--eg-outer:#d9d7cf;--eg-field:#f3f2eb;--eg-paper:#eae8df;--eg-panel:#dfddd2;--eg-rule:#858276;--eg-muted:#575449;--eg-text:#302e27}
+  body.eg-sheet[data-color-mode="dimgray"] {--eg-outer:#c7c9c5;--eg-field:#e5e7e2;--eg-paper:#dcded8;--eg-panel:#d1d4cd;--eg-rule:#74796e;--eg-muted:#474e41;--eg-text:#292f24}
+  body.eg-sheet[data-color-mode="parchment"] {--eg-outer:#d8d1c3;--eg-field:#f1ecdf;--eg-paper:#e8e1d2;--eg-panel:#dcd4c2;--eg-rule:#897c66;--eg-muted:#594d3a;--eg-text:#332a1b}
+
   body.eg-sheet[data-color-mode="white"] {--eg-outer:#e7ebef;--eg-field:#ffffff;--eg-paper:#ffffff;--eg-panel:#f1f4f7;--eg-rule:#a4afbb;--eg-muted:#485563;--eg-text:#202b36}
-  body.eg-sheet[data-color-mode="blue"] {--eg-outer:#dce5ed;--eg-field:#f9fcff;--eg-paper:#f3f8fc;--eg-panel:#e4eef6;--eg-rule:#94aabd;--eg-muted:#405c73;--eg-text:#213f58}
-  body.eg-sheet[data-color-mode="sage"] {--eg-outer:#dfe6df;--eg-field:#fbfdf9;--eg-paper:#f4f8f0;--eg-panel:#e6eee1;--eg-rule:#9fac96;--eg-muted:#4a6041;--eg-text:#2c4428}
-  body.eg-sheet[data-color-mode="lavender"] {--eg-outer:#e4dfeb;--eg-field:#fdfbff;--eg-paper:#f8f5fc;--eg-panel:#eee8f5;--eg-rule:#aca0bc;--eg-muted:#635372;--eg-text:#423051}
-  body.eg-sheet[data-color-mode="rose"] {--eg-outer:#eadddf;--eg-field:#fffbfc;--eg-paper:#fcf4f5;--eg-panel:#f4e5e8;--eg-rule:#bc9fa6;--eg-muted:#78515d;--eg-text:#512f3b}
   body.eg-sheet[data-color-mode="dark"] {--eg-outer:#14191f;--eg-field:#222b35;--eg-paper:#1c242d;--eg-panel:#2b3743;--eg-rule:#657687;--eg-muted:#becbd8;--eg-text:#eef4fa}
   body.eg-sheet[data-color-mode="contrast"] {--eg-outer:#dedede;--eg-field:#ffffff;--eg-paper:#ffffff;--eg-panel:#eeeeee;--eg-rule:#555555;--eg-muted:#222222;--eg-text:#000000}
   body.eg-sheet:not([data-color-mode="earth"]) {background:var(--eg-outer);color:var(--eg-text);color-scheme:light}
   body.eg-sheet[data-color-mode="dark"] {color-scheme:dark}
+  body.eg-sheet:not([data-color-mode="earth"]) .data-cell {transition:none}
   .sheet-color-choice {display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
   body.eg-sheet .sheet-color-choice,body.eg-sheet #sheet-color-mode {font-size:14px!important;color:var(--eg-text,#3d342b)}
   body.eg-sheet #sheet-color-mode {background:var(--eg-field,#fffdf6);border:1px solid var(--eg-rule,#b5a28c);border-radius:3px;min-height:36px;max-width:100%;padding:6px 8px}
@@ -4677,7 +4687,7 @@ function loadFromJSON(event) {
     document.body.classList.add('eg-sheet','sheet-rail');
     const app=document.querySelector('.app-container');
     const masthead=document.createElement('header');masthead.className='sheet-masthead';
-    masthead.innerHTML='<div class="sheet-wordmark"><strong>Evergreen</strong><small>長青動物醫院</small></div><div class="sheet-title"><h1>麻醉紀錄</h1><small>ANESTHESIA RECORD</small></div><div class="sheet-tools"><div class="sheet-view-tools"><label class="sheet-color-choice" for="sheet-color-mode">配色<select id="sheet-color-mode" aria-label="顏色模式"><option value="earth">大地</option><option value="classic">經典原版</option><option value="white">清爽白</option><option value="blue">霧藍</option><option value="sage">鼠尾草綠</option><option value="lavender">柔紫</option><option value="rose">暖玫瑰</option><option value="dark">深色</option><option value="contrast">高對比</option></select></label><button type="button" id="sheet-senior-toggle" aria-pressed="false" aria-haspopup="dialog">長輩模式：關</button><button type="button" id="sheet-rail-toggle" aria-pressed="true" aria-controls="sheet-rail-nav">隱藏側欄</button></div><div id="sheet-save"></div></div>';
+    masthead.innerHTML='<div class="sheet-wordmark"><strong>Evergreen</strong><small>長青動物醫院</small></div><div class="sheet-title"><h1>麻醉紀錄</h1><small>ANESTHESIA RECORD</small></div><div class="sheet-tools"><div class="sheet-view-tools"><label class="sheet-color-choice" for="sheet-color-mode">配色<select id="sheet-color-mode" aria-label="顏色模式"><option value="earth">大地</option><option value="classic">經典原版</option><option value="white">清爽白</option><option value="contrast">高對比</option><option value="dark">深色</option><option value="ocean">洋流</option><option value="softgray">柔霧灰</option><option value="paper">暖紙白</option><option value="coolgray">冷霧灰</option><option value="warmgray">暖石灰</option><option value="linen">亞麻米</option><option value="greige">霧米灰</option><option value="dimgray">低亮柔灰</option><option value="parchment">舊書紙</option></select></label><button type="button" id="sheet-senior-toggle" aria-pressed="false" aria-haspopup="dialog">長輩模式：關</button><button type="button" id="sheet-rail-toggle" aria-pressed="true" aria-controls="sheet-rail-nav">隱藏側欄</button></div><div id="sheet-save"></div></div>';
     const seniorToggle=masthead.querySelector('#sheet-senior-toggle');
     const seniorKey='eg-anes-ui-senior-v2';
     const setSenior=enabled=>{
@@ -4691,11 +4701,12 @@ function loadFromJSON(event) {
     const caseband=document.createElement('section');caseband.className='sheet-caseband';caseband.id='sheet-animal-summary';caseband.setAttribute('aria-label','病患與體重');
     caseband.innerHTML='<strong class="sheet-case-name" id="sheet-name">—</strong><span class="sheet-case-id" id="sheet-id">—</span><span class="sheet-case-item" id="sheet-species">—</span><span class="sheet-case-item">Actual<strong id="sheet-actual">—</strong><small>kg</small></span><span class="sheet-case-item sheet-dose">Bolus/Plan<strong id="sheet-dose">—</strong><small id="sheet-basis">kg · Dosing</small></span><div class="sheet-case-actions"><button type="button" id="sheet-patient" aria-expanded="false">病患／術前資料</button><button type="button" id="sheet-plan" aria-expanded="false">麻醉計畫</button><button type="button" id="sheet-export">匯出</button></div><button type="button" id="sheet-summary-toggle" aria-expanded="false" aria-controls="sheet-patient-details">展開動物資訊</button>';
     app.prepend(masthead,caseband);
-    const colorModes=['earth','classic','white','blue','sage','lavender','rose','dark','contrast'];
+    const colorModes=["earth", "classic", "white", "contrast", "dark", "ocean", "softgray", "paper", "coolgray", "warmgray", "linen", "greige", "dimgray", "parchment"];
     const colorKey='eg-anes-ui-color-mode';
     const colorSelect=byId('sheet-color-mode');
     const setColorMode=value=>{
-      const selected=colorModes.includes(value)?value:'earth';
+      const migrated=({blue:'coolgray',sage:'softgray',lavender:'warmgray',rose:'paper'})[value]||value;
+      const selected=colorModes.includes(migrated)?migrated:'earth';
       document.body.dataset.colorMode=selected;
       colorSelect.value=selected;
     };
