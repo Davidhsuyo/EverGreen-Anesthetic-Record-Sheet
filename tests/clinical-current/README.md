@@ -1,0 +1,26 @@
+# Clinical Current 回歸測試（開發用，不影響 App）
+
+測試以 Playwright 開啟 `index.html`，攔截 Chart.js CDN 請求並改用本地 `node_modules/chart.js`，再透過真實 UI 輸入一個病例。
+
+```bash
+cd tests/clinical-current
+npm install                       # 需要可用的 Chromium（npx playwright install chromium）
+cp ../../index.html after.html    # 待測版本
+git show <基準commit>:index.html > baseline.html
+
+# 1. 截圖：模式清單、viewport、縮放（第 6 個參數）
+node harness.js after.html out shots ocean 1366x768,1600x900,1920x1080
+node harness.js after.html out shots ocean 1366x768 1.25
+# 2. 功能輸出（serialize / CSV / JSON / 摘要 / 圖表 / 刻度 / Tab 順序）
+node harness.js baseline.html base func ocean,earth,classic,contrast,dark,white
+node harness.js after.html    aft  func ocean,earth,classic,contrast,dark,white
+#    → 比對 base/func.json 與 aft/func.json
+# 3. 圖表還原、狀態、長輩模式、無橘色、手機
+node extras.js after.html xt
+# 4. axe-core 對比稽核
+node axe.js baseline.html after.html
+# 5. token 對比表
+python3 contrast.py
+```
+
+其他主題的像素比對：分別以 baseline.html 與 after.html 執行 `shots` 再逐張比較。存檔列的即時時鐘（約 x 1270–1350、y 85–100 @1600）每次都會不同，應排除。

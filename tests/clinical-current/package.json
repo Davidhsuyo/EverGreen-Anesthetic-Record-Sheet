@@ -1,0 +1,6 @@
+{
+  "name": "evergreen-clinical-current-tests",
+  "private": true,
+  "description": "Dev-only visual/functional regression for the 洋流 (Clinical Current) colour mode. Not loaded by the app.",
+  "devDependencies": { "axe-core": "^4.10.0", "chart.js": "^4.5.0", "playwright": "^1.50.0" }
+}
