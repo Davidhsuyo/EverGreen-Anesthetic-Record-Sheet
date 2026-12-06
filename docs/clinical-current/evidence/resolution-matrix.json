@@ -1,0 +1,62 @@
+[
+  {
+    "direction": "baseline",
+    "viewport": "1366×768",
+    "width": 1366,
+    "height": 768,
+    "overflow": false,
+    "tableTop": 641.375,
+    "chartHeight": 245,
+    "chartWidth": 1189
+  },
+  {
+    "direction": "final",
+    "viewport": "1366×768",
+    "width": 1366,
+    "height": 768,
+    "overflow": false,
+    "tableTop": 607.984375,
+    "chartHeight": 245,
+    "chartWidth": 1189
+  },
+  {
+    "direction": "baseline",
+    "viewport": "1600×900",
+    "width": 1600,
+    "height": 900,
+    "overflow": false,
+    "tableTop": 641.375,
+    "chartHeight": 245,
+    "chartWidth": 1423
+  },
+  {
+    "direction": "final",
+    "viewport": "1600×900",
+    "width": 1600,
+    "height": 900,
+    "overflow": false,
+    "tableTop": 607.984375,
+    "chartHeight": 245,
+    "chartWidth": 1423
+  },
+  {
+    "direction": "baseline",
+    "viewport": "1920×1080",
+    "width": 1920,
+    "height": 1080,
+    "overflow": false,
+    "tableTop": 641.375,
+    "chartHeight": 245,
+    "chartWidth": 1528
+  },
+  {
+    "direction": "final",
+    "viewport": "1920×1080",
+    "width": 1920,
+    "height": 1080,
+    "overflow": false,
+    "tableTop": 607.984375,
+    "chartHeight": 245,
+    "chartWidth": 1528
+  }
+]

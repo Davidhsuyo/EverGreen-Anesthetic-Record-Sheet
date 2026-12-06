@@ -1,0 +1,50 @@
+[
+  {
+    "physical": "1366×768",
+    "zoom": "1.25",
+    "cssViewport": "1093×614",
+    "bodyOverflow": false,
+    "tableTop": 783.375,
+    "chartHeight": 245
+  },
+  {
+    "physical": "1366×768",
+    "zoom": "1.5",
+    "cssViewport": "911×512",
+    "bodyOverflow": false,
+    "tableTop": 814.359375,
+    "chartHeight": 245
+  },
+  {
+    "physical": "1600×900",
+    "zoom": "1.25",
+    "cssViewport": "1280×720",
+    "bodyOverflow": false,
+    "tableTop": 651.984375,
+    "chartHeight": 245
+  },
+  {
+    "physical": "1600×900",
+    "zoom": "1.5",
+    "cssViewport": "1067×600",
+    "bodyOverflow": false,
+    "tableTop": 783.375,
+    "chartHeight": 245
+  },
+  {
+    "physical": "1920×1080",
+    "zoom": "1.25",
+    "cssViewport": "1536×864",
+    "bodyOverflow": false,
+    "tableTop": 607.984375,
+    "chartHeight": 245
+  },
+  {
+    "physical": "1920×1080",
+    "zoom": "1.5",
+    "cssViewport": "1280×720",
+    "bodyOverflow": false,
+    "tableTop": 651.984375,
+    "chartHeight": 245
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "baselineJSONLoaded": true,
+  "patient": "驗收測試",
+  "weight": "21.1",
+  "pulse": "85",
+  "spo2": "98",
+  "nativeDownloadEvent": false
+}
