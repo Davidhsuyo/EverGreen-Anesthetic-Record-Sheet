@@ -4397,7 +4397,7 @@ function loadFromJSON(event) {
   body.eg-sheet .sheet-divider {display:none!important}
   body.eg-sheet .sheet-vitals {min-width:0;gap:9px!important}
   body.eg-sheet .sheet-main-vitals {display:grid!important;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px!important;align-items:end!important}
-  body.eg-sheet .sheet-main-vitals>div:not(.input-group):not(.sheet-vital-section) {display:none!important}
+  body.eg-sheet .sheet-main-vitals>div:not(.input-group) {display:none!important}
   body.eg-sheet .input-group {width:auto!important;min-width:0}
   body.eg-sheet .input-group label {font-size:9px;font-weight:550;color:var(--eg-text,#796b5b);margin-bottom:4px;letter-spacing:0}
   body.eg-sheet .input-group input,body.eg-sheet .input-group select {border:1px solid var(--eg-rule,#cbbfb2);border-radius:1px;background:var(--eg-field,#fffef5);height:33px;min-width:0;padding:5px;color:var(--eg-text,#443a2f);font:600 15px ui-monospace,SFMono-Regular,Consolas,monospace;text-align:center}
@@ -4772,185 +4772,6 @@ body.eg-sheet.sheet-senior .sheet-rail-nav {width:88px!important}
 }
 </style>
 
-<style id="eg-reference-layout">
-@media screen {body.eg-sheet .sheet-unit {font-size:9px;color:var(--eg-muted);font-weight:400;margin-left:3px}body.eg-sheet.sheet-senior .sheet-unit {font-size:14px}}
-@media screen {
-body.eg-sheet {padding:0 28px 36px;font-size:14px}
-body.eg-sheet[data-color-mode] {background:var(--eg-paper)}
-body.eg-sheet .app-container {max-width:1680px;padding:0;background:transparent;border:0;box-shadow:none;min-height:100vh}
-body.eg-sheet .sheet-masthead {min-height:90px;border-bottom:1px solid var(--eg-rule);padding:20px 0;gap:24px}
-body.eg-sheet .sheet-wordmark {border:0;padding:0;min-width:140px}
-body.eg-sheet .sheet-wordmark strong {font:720 22px/1.15 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.8px}
-body.eg-sheet .sheet-wordmark small {font-size:11px;letter-spacing:1px;margin-top:6px}
-body.eg-sheet .sheet-title {border-left:1px solid var(--eg-rule);padding-left:24px}
-body.eg-sheet .sheet-title h1 {font-size:22px;letter-spacing:.5px;line-height:1.3;margin-bottom:4px;font-weight:650}
-body.eg-sheet .sheet-title small {font-size:10px;letter-spacing:1px}
-body.eg-sheet .sheet-view-tools {gap:8px}
-body.eg-sheet .sheet-view-tools button {border:1px solid var(--eg-rule);border-radius:6px;background:var(--eg-field);padding:7px 10px;font-size:12px;margin:0;min-height:36px;color:var(--eg-muted)}
-body.eg-sheet .sheet-color-choice {gap:8px;font-size:12px!important}
-body.eg-sheet .sheet-color-choice::before {width:8px;height:8px;border-radius:50%}
-body.eg-sheet #sheet-color-mode {min-height:36px;border-color:var(--eg-rule);border-radius:6px;font-size:12px!important;padding:6px 10px;max-width:130px}
-body.eg-sheet #eg-save-bar {font-size:11px!important;line-height:1.5!important;gap:8px!important}
-body.eg-sheet #eg-save-bar button {font-size:10px;border-radius:4px;background:transparent;padding:3px 6px}
-body.eg-sheet .sheet-caseband {margin:20px 0 0;padding:16px 20px;min-height:74px;background:var(--eg-field);border:1px solid var(--eg-rule);border-radius:8px;gap:4px 0}
-body.eg-sheet .sheet-case-name {font-size:22px;letter-spacing:-.4px;margin-right:12px;line-height:1.5}
-body.eg-sheet .sheet-case-id {font-size:12px;margin-right:20px}
-body.eg-sheet .sheet-case-item {font-size:12px;line-height:28px;padding-inline:16px}
-body.eg-sheet .sheet-case-item strong {font:650 18px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
-body.eg-sheet #sheet-summary-toggle {border-color:var(--eg-rule);font-size:12px;min-height:34px;border-radius:6px;background:var(--eg-paper);padding:6px 10px}
-body.eg-sheet .ucd-top-info,body.eg-sheet .plan-container {margin-top:12px;border:1px solid var(--eg-rule);border-radius:8px;background:var(--eg-field);padding:24px}
-body.eg-sheet .input-panel {margin-top:20px;padding:20px;grid-template-columns:140px minmax(0,1fr);gap:0 24px;background:var(--eg-field);border:1px solid var(--eg-rule);border-radius:8px}
-body.eg-sheet .sheet-input-heading {font-size:15px;letter-spacing:0;border:0;padding:0 0 20px;margin:0;color:var(--eg-text);font-weight:650}
-body.eg-sheet .sheet-input-heading span {font-size:12px;font-weight:400;color:var(--eg-muted)}
-body.eg-sheet .sheet-times {padding-right:20px;border-right:1px solid var(--eg-rule);gap:12px!important}
-body.eg-sheet .sheet-times .input-group label {font-weight:500}
-body.eg-sheet .sheet-main-vitals {display:grid!important;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px!important;align-items:start!important}
-body.eg-sheet .sheet-main-vitals>.sheet-vital-section {display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;min-width:0}
-body.eg-sheet .sheet-main-vitals>.sheet-circulation {grid-template-columns:repeat(4,minmax(0,1fr));border-left:1px solid var(--eg-rule);padding-left:20px}
-body.eg-sheet .sheet-vital-section::before {content:'麻醉與呼吸';grid-column:1/-1;font-size:11px;font-weight:600;letter-spacing:.3px;line-height:16px;color:var(--eg-muted);padding-bottom:4px}
-body.eg-sheet .sheet-circulation::before {content:'循環'}
-body.eg-sheet .input-group label {font-size:11px;line-height:16px;font-weight:500;color:var(--eg-muted);white-space:nowrap;margin-bottom:6px}
-body.eg-sheet .input-group :is(input,select) {height:38px;min-height:38px;border:1px solid var(--eg-rule);border-bottom-color:var(--eg-input-rule);border-radius:5px;background:var(--eg-paper);color:var(--eg-text);font:500 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;text-align:center;padding:6px;box-shadow:0 1px 2px #00000003}
-body.eg-sheet .input-group input::placeholder {font-size:11px;font-weight:400;opacity:.85}
-body.eg-sheet .time-group input {font-size:13px}
-body.eg-sheet .text-time-group input {font-size:12px;height:34px;min-height:34px}
-body.eg-sheet .sheet-support-vitals {margin-top:14px;grid-template-columns:180px 88px minmax(120px,180px);gap:12px!important}
-body.eg-sheet .sheet-support-vitals input {text-align:left;padding-inline:10px}
-body.eg-sheet .fluid-inputs select {font-size:12px}
-body.eg-sheet .sheet-vitals {gap:12px!important}
-body.eg-sheet .sheet-vitals>.plan-block {border:0!important;border-top:1px solid var(--eg-rule)!important;border-radius:0;background:transparent;margin-top:8px!important}
-body.eg-sheet .sheet-vitals>.plan-block .plan-block-header {background:transparent!important;padding:12px 0 0;min-height:36px;font-size:12px;font-weight:550;gap:12px}
-body.eg-sheet .eg-dose-wt-badge {font-size:11px;border-radius:4px;background:var(--eg-tint);padding:4px 7px}
-body.eg-sheet .drug-selector {font-size:12px!important;min-height:34px;padding:6px 8px!important;border-radius:5px;background:var(--eg-paper)!important;border-color:var(--eg-rule)!important}
-body.eg-sheet .btn-panel {margin-top:16px;padding-top:0}
-body.eg-sheet .btn-add {height:38px;min-height:38px;padding-inline:20px;border-radius:6px;font-size:13px;font-weight:600;letter-spacing:0}
-body.eg-sheet[data-color-mode] :is(.btn-add,.btn-export-pdf,.page-btn.active,.eg-wt-basis-btn.active) {background:var(--eg-accent)!important;color:var(--eg-on-accent)!important;border-color:var(--eg-accent)!important}
-body.eg-sheet .horizontal-times-bar {margin-top:8px;border:0;border-radius:6px;padding:10px 16px;background:var(--eg-panel);gap:12px;font-size:11px}
-body.eg-sheet .horizontal-times-bar>div:first-child {color:var(--eg-muted)!important;font-size:10px!important;letter-spacing:.5px}
-body.eg-sheet .time-event {font-size:11px;line-height:1.6}
-body.eg-sheet .time-event input {background:transparent;border-color:var(--eg-input-rule);font-size:11px}
-body.eg-sheet .sheet-monitorbar {margin:28px 0 0;padding:0 0 12px;min-height:44px;gap:16px;border:0;background:transparent}
-body.eg-sheet .sheet-monitorbar h2 {font-size:17px;font-weight:650;letter-spacing:0;line-height:24px}
-body.eg-sheet .chart-controls-panel {gap:4px}
-body.eg-sheet .line-toggle-btn {font-size:11px;line-height:18px;border:0;border-radius:5px;background:transparent;color:var(--eg-muted);padding:4px 7px;display:inline-flex;align-items:center;gap:5px}
-body.eg-sheet .line-toggle-btn::before {content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
-body.eg-sheet .line-toggle-btn:nth-of-type(1)::before {background:#aa4653}
-body.eg-sheet .line-toggle-btn:nth-of-type(2)::before,body.eg-sheet .line-toggle-btn:nth-of-type(3)::before,body.eg-sheet .line-toggle-btn:nth-of-type(4)::before {background:#4c7292}
-body.eg-sheet .line-toggle-btn:nth-of-type(5)::before {background:#806090}
-body.eg-sheet .line-toggle-btn:nth-of-type(6)::before {background:#9b7039}
-body.eg-sheet .line-toggle-btn.active {background:var(--eg-panel);color:var(--eg-text)}
-body.eg-sheet .page-btn {font-size:11px;border-radius:5px;min-height:32px;padding:5px 10px;border-color:var(--eg-rule)}
-body.eg-sheet #grids-wrapper {border:1px solid var(--eg-rule);border-radius:8px;background:var(--eg-field)}
-body.eg-sheet .record-table td {height:26px;font:500 12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;border-color:var(--eg-rule)}
-body.eg-sheet .record-table tr:nth-child(even) td {background:var(--eg-field)}
-body.eg-sheet .record-table td.row-header {font:500 11px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;background:var(--eg-paper)!important;color:var(--eg-muted)!important;padding-right:10px}
-body.eg-sheet .record-table tr:first-child td {height:32px;background:var(--eg-panel);font-size:11px;border-bottom-color:var(--eg-rule)}
-body.eg-sheet .comments-box {padding:10px 12px;border-radius:6px;background:var(--eg-paper);font-size:14px;line-height:1.6}
-body.eg-sheet .bottom-export-panel {margin-top:20px;padding:16px 0;border-color:var(--eg-rule);gap:8px}
-body.eg-sheet .btn-export {height:38px;min-height:38px;font-size:12px;border-radius:6px;padding-inline:14px}
-body.eg-sheet :is(input,select,textarea,[contenteditable]):focus-visible {outline:2px solid var(--eg-accent)!important;outline-offset:1px;background:var(--eg-field)!important}
-body.eg-sheet .sheet-rail-nav button[aria-current] {background:var(--eg-tint)!important;color:var(--eg-text)!important;border:0;border-radius:6px;box-shadow:inset 3px 0 var(--eg-accent)}
-body.eg-sheet .sheet-rail-nav button[aria-current] small {color:var(--eg-accent)}
-body.eg-sheet[data-color-mode="ocean"] .sheet-masthead {border-top:0;border-bottom:1px solid var(--eg-rule);padding-top:20px}
-body.eg-sheet[data-color-mode="ocean"] .sheet-wordmark strong {font:750 22px/1.15 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.8px}
-body.eg-sheet[data-color-mode="ocean"] .sheet-title h1 {font-weight:650;letter-spacing:.5px}
-body.eg-sheet[data-color-mode="ocean"] .sheet-wordmark::before {content:'';display:block;width:24px;height:5px;background:var(--eg-accent);margin-bottom:8px}
-body.eg-sheet[data-color-mode="ocean"] .sheet-case-name {background:transparent;color:var(--eg-text);padding:0}
-body.eg-sheet[data-color-mode="ocean"] .sheet-monitorbar h2 {border:0;padding:0}
-body.eg-sheet[data-color-mode="ocean"] .btn-export-pdf {background:var(--eg-text)!important;border-color:var(--eg-text)!important;color:var(--eg-field)!important}
-body.eg-sheet[data-color-mode="classic"] .btn-export-pdf {background:#276749!important;color:#fff!important;border-color:#276749!important}
-body.eg-sheet[data-color-mode="contrast"] {--eg-rule:#777}
-body.eg-sheet.sheet-senior .sheet-vital-section {grid-template-columns:repeat(3,minmax(0,1fr))!important}
-body.eg-sheet.sheet-senior .sheet-main-vitals {grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important}
-body.eg-sheet.sheet-senior .sheet-vital-section::before {font-size:16px;line-height:24px}
-body.eg-sheet.sheet-senior #sheet-color-mode {font-size:18px!important;max-width:180px}
-@media(min-width:1160px) {
- body.eg-sheet.sheet-rail {padding-left:208px}
- body.eg-sheet.sheet-rail .sheet-rail-nav,body.eg-sheet.sheet-senior.sheet-rail .sheet-rail-nav {position:fixed;left:0;top:0;bottom:0;width:176px!important;border:0!important;border-right:1px solid var(--eg-rule)!important;border-radius:0;background:var(--eg-panel)!important;padding:28px 12px;gap:4px;overflow:hidden}
- body.eg-sheet .sheet-rail-nav::before {content:'EG /';font:750 25px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-1.5px;color:var(--eg-text);padding:3px 12px 44px}
- body.eg-sheet .sheet-rail-nav::after {content:'EVERGREEN';margin-top:auto;padding:16px 12px 0;border-top:1px solid var(--eg-rule);font-size:9px;letter-spacing:1.6px;color:var(--eg-muted)}
- body.eg-sheet .sheet-rail-nav button,body.eg-sheet.sheet-senior .sheet-rail-nav button {flex-direction:row;justify-content:flex-start;gap:14px;min-height:44px!important;padding:10px 12px!important;border:0;border-radius:6px;background:transparent;font-size:13px;letter-spacing:0;color:var(--eg-muted)}
- body.eg-sheet .sheet-rail-nav button small {font-size:10px;color:var(--eg-muted);font-weight:500;min-width:16px}
- body.eg-sheet .sheet-rail-nav button:hover {background:var(--eg-paper)}
- body.eg-sheet.sheet-senior.sheet-rail {padding-left:208px}
-}
-@media(min-width:761px) and (max-width:1159px) {
- body.eg-sheet.sheet-rail,body.eg-sheet.sheet-senior.sheet-rail {padding-left:88px}
- body.eg-sheet.sheet-rail .sheet-rail-nav,body.eg-sheet.sheet-senior.sheet-rail .sheet-rail-nav {left:0;top:0;bottom:0;width:64px!important;border:0!important;border-right:1px solid var(--eg-rule)!important;border-radius:0;padding:28px 6px;background:var(--eg-panel)!important;gap:8px}
- body.eg-sheet .sheet-rail-nav button {border:0;border-radius:6px;background:transparent;min-height:64px}
-}
-@media(min-width:761px) and (max-width:1399px) {
- body.eg-sheet .sheet-vitals {display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;gap:16px 24px!important}
- body.eg-sheet .sheet-main-vitals {display:contents!important}
- body.eg-sheet .sheet-respiratory {grid-column:1/-1}
- body.eg-sheet .sheet-circulation {grid-column:1;max-width:none!important}
- body.eg-sheet .sheet-support-vitals {grid-column:2;grid-template-columns:minmax(130px,1.5fr) minmax(64px,.7fr) minmax(90px,1fr);margin:0;align-self:end}
- body.eg-sheet .sheet-support-vitals::before {content:'輸液與其他';grid-column:1/-1;font-size:11px;line-height:16px;font-weight:600;color:var(--eg-muted);padding-bottom:4px}
- body.eg-sheet .sheet-vitals>.plan-block {grid-column:1/-1}
- body.eg-sheet.sheet-senior .sheet-vitals {display:flex!important}
- body.eg-sheet.sheet-senior .sheet-main-vitals {display:grid!important}
- body.eg-sheet.sheet-senior .sheet-support-vitals::before {display:none}
-}
-@media(max-width:1399px) {
- body.eg-sheet .sheet-masthead {flex-wrap:wrap;gap:16px;min-height:80px}
- body.eg-sheet .sheet-tools {flex:1 1 auto;align-items:flex-end;margin-left:auto}
- body.eg-sheet .sheet-wordmark {min-width:120px}
- body.eg-sheet .sheet-title {padding-left:16px}
- body.eg-sheet .sheet-title h1 {font-size:20px}
- body.eg-sheet .sheet-main-vitals {grid-template-columns:1fr!important;gap:16px!important}
- body.eg-sheet .sheet-main-vitals>.sheet-circulation {border:0;padding:0;grid-template-columns:repeat(4,minmax(0,1fr));max-width:440px}
- body.eg-sheet .sheet-case-item {padding-inline:10px}
-}
-@media(max-width:1000px) {
- body.eg-sheet .sheet-tools {flex-basis:100%;align-items:flex-start;margin:0}
- body.eg-sheet .sheet-monitorbar {flex-wrap:wrap}
- body.eg-sheet.sheet-senior .sheet-main-vitals {grid-template-columns:1fr!important}
-}
-@media(max-width:760px) {
- body.eg-sheet {padding:0 16px 24px}
- body.eg-sheet .app-container {padding:0}
- body.eg-sheet .sheet-masthead {gap:12px;padding:20px 0;min-height:76px}
- body.eg-sheet .sheet-wordmark {min-width:0}
- body.eg-sheet .sheet-wordmark strong,body.eg-sheet[data-color-mode="ocean"] .sheet-wordmark strong {font-size:20px}
- body.eg-sheet .sheet-wordmark small {font-size:10px}
- body.eg-sheet .sheet-title {padding-left:12px}
- body.eg-sheet .sheet-title h1 {font-size:19px}
- body.eg-sheet .sheet-title small {font-size:8px;letter-spacing:.7px}
- body.eg-sheet .sheet-tools {flex-direction:column;align-items:stretch;gap:12px}
- body.eg-sheet .sheet-view-tools {order:0;gap:8px}
- body.eg-sheet #eg-save-bar {flex-wrap:wrap}
- body.eg-sheet .sheet-caseband {margin-top:16px;padding:14px;gap:6px 0}
- body.eg-sheet .sheet-case-name {font-size:20px}
- body.eg-sheet .sheet-case-id {font-size:11px;margin-right:8px}
- body.eg-sheet .sheet-case-item {font-size:11px;line-height:24px;padding-inline:8px}
- body.eg-sheet .sheet-case-item strong {font-size:15px}
- body.eg-sheet #sheet-summary-toggle {margin-top:4px}
- body.eg-sheet .input-panel {margin-top:16px;padding:16px;grid-template-columns:1fr;gap:16px}
- body.eg-sheet .sheet-input-heading {padding-bottom:0}
- body.eg-sheet .sheet-times {border:0;padding:0;gap:8px!important}
- body.eg-sheet .sheet-main-vitals {grid-template-columns:1fr!important}
- body.eg-sheet .sheet-main-vitals>.sheet-vital-section {grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px}
- body.eg-sheet .sheet-main-vitals>.sheet-circulation {grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:none;border-top:1px solid var(--eg-rule);padding-top:16px}
- body.eg-sheet .sheet-support-vitals {grid-template-columns:minmax(0,1fr) minmax(0,.7fr)!important;gap:10px!important;margin-top:4px}
- body.eg-sheet .sheet-support-vitals>.cri-group {grid-column:1/-1}
- body.eg-sheet .sheet-vitals>.plan-block .plan-block-header {gap:10px;align-items:flex-start;flex-direction:column}
- body.eg-sheet .sheet-vitals>.plan-block .plan-block-header>div {width:100%;margin:0}
- body.eg-sheet .drug-selector {width:100%;max-width:100%}
- body.eg-sheet .eg-dose-wt-badge {margin:0}
- body.eg-sheet .btn-panel {grid-column:1;margin:0}
- body.eg-sheet .btn-add {width:100%;height:42px}
- body.eg-sheet .horizontal-times-bar {padding:12px;gap:12px}
- body.eg-sheet .sheet-monitorbar {margin-top:24px;gap:12px}
- body.eg-sheet .sheet-monitorbar .chart-controls-panel {order:3;flex-basis:100%;gap:4px}
- body.eg-sheet .line-toggle-btn {font-size:11px;padding:5px}
- body.eg-sheet .sheet-case-actions {justify-content:flex-start}
- body.eg-sheet .sheet-case-actions button {font-size:11px;border-radius:4px}
- body.eg-sheet.sheet-senior .sheet-main-vitals,body.eg-sheet.sheet-senior .sheet-main-vitals>.sheet-vital-section {grid-template-columns:1fr 1fr!important}
- body.eg-sheet.sheet-senior .sheet-main-vitals {grid-template-columns:1fr!important}
-}
-}
-</style>
-
 <script id="eg-earth-ui">(() => {
   const byId=id=>document.getElementById(id);
   function seniorAgeQuip(age) {
@@ -5067,19 +4888,6 @@ body.eg-sheet.sheet-senior #sheet-color-mode {font-size:18px!important;max-width
     const input=document.querySelector('.input-panel');
     input.children[0].classList.add('sheet-times');input.children[1].classList.add('sheet-divider');
     const vitals=input.children[2];vitals.classList.add('sheet-vitals');vitals.children[0].classList.add('sheet-main-vitals');vitals.children[1].classList.add('sheet-support-vitals');
-    const mainVitals=vitals.children[0];
-    const groups=Array.from(mainVitals.children).filter(el=>el.classList.contains('input-group'));
-    const respiratory=document.createElement('div');respiratory.className='sheet-vital-section sheet-respiratory';
-    const circulation=document.createElement('div');circulation.className='sheet-vital-section sheet-circulation';
-    groups.forEach((el,index)=>(index<7?respiratory:circulation).append(el));
-    mainVitals.append(respiratory,circulation);
-    const persistentUnits={spo2:'%',etco2:'mmHg',peak:'cmH₂O',tv:'mL',rr:'bpm',pulse:'bpm',sysBP:'mmHg',diaBP:'mmHg',meanBP:'mmHg',temp:'°C'};
-    Object.entries(persistentUnits).forEach(([id,unit])=>{
-      const field=byId(id);const label=field.closest('.input-group').querySelector('label');
-      label.htmlFor=id;
-      const suffix=document.createElement('small');suffix.className='sheet-unit';suffix.textContent=' '+unit;label.append(suffix);
-      field.placeholder='';
-    });
     const heading=document.createElement('div');heading.className='sheet-input-heading';heading.innerHTML='本次監測<span id="sheet-last">尚無紀錄</span>';input.prepend(heading);
     input.querySelector('.btn-add').textContent='登錄本次紀錄 ↓';
     const bar=document.createElement('section');bar.className='sheet-monitorbar';bar.innerHTML='<h2>監測紀錄</h2>';
