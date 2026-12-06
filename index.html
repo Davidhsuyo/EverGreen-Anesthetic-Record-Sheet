@@ -4780,7 +4780,8 @@ body.eg-sheet.sheet-senior .sheet-rail-nav {width:88px!important}
   /* colour: ink structure (≈20%) */
   --cc-ink:#191a17; --cc-ink-2:#45463f; --cc-ink-3:#5f6058; --cc-ink-4:#8a8b82;
   --cc-rule:#d9d7ce; --cc-rule-soft:#e9e7e0; --cc-field-rule:#868880; --cc-rule-strong:#191a17;
-  /* colour: the current (≈5%) — marks "where you are now"; never text, never alarm */
+  /* colour: 洋流 orange (≈14% of the first screen, measured) — the field (masthead + case band), section numbers,
+     the current step. Text ON orange: ink only. Orange AS text: only on ink. Never an alarm. */
   --cc-accent:#f26722; --cc-accent-hover:#e25a14; --cc-accent-active:#c64c0d;
   /* interaction */
   --cc-selected-bg:#191a17; --cc-on-selected:#fcfbf8;
@@ -4812,70 +4813,89 @@ body.eg-sheet.sheet-senior .sheet-rail-nav {width:88px!important}
 :root body.eg-sheet[data-color-mode="ocean"] :is(input,select,textarea,[contenteditable],button,a,.data-cell):focus-visible {outline:3px solid var(--cc-accent)!important;outline-offset:1px!important;box-shadow:0 0 0 1px var(--cc-ink)!important}
 :root body.eg-sheet[data-color-mode="ocean"] .data-cell:focus {outline:3px solid var(--cc-accent);outline-offset:-3px;box-shadow:inset 0 0 0 4px var(--cc-ink);background:var(--cc-surface)!important}
 
-/* ---- 3. Masthead: brand is a running head, not the hero ------- */
-:root body.eg-sheet[data-color-mode="ocean"] .sheet-masthead {min-height:0;padding:14px 0 12px;gap:var(--cc-s5);border-top:0;border-bottom:3px solid var(--cc-rule-strong)}
-:root body.eg-sheet[data-color-mode="ocean"] .sheet-wordmark {border-right:1px solid var(--cc-rule);padding-right:var(--cc-s5)}
-:root body.eg-sheet[data-color-mode="ocean"] .sheet-wordmark strong {font:800 22px/1 var(--cc-font);letter-spacing:-.6px;color:var(--cc-ink)}
-:root body.eg-sheet[data-color-mode="ocean"] .sheet-wordmark small {font-size:var(--cc-fs-micro);letter-spacing:1.5px;color:var(--cc-ink-3);margin-top:6px}
-:root body.eg-sheet[data-color-mode="ocean"] .sheet-title h1 {font:700 18px/1.15 var(--cc-font);letter-spacing:2px;margin:0 0 4px;color:var(--cc-ink)}
-:root body.eg-sheet[data-color-mode="ocean"] .sheet-title small {font-size:var(--cc-fs-micro);letter-spacing:1.6px;color:var(--cc-ink-3)}
+/* ---- 3. Masthead: the orange field ----------------------------
+   From the 洋流 poster: orange is the GROUND, ink is the FIGURE.
+   On the orange field only ink (#191a17, 5.61:1) may carry text;
+   ink-2/ink-3/white/danger all fail on orange and are not used there. */
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-masthead {position:relative;min-height:0;margin:0 calc(-1 * var(--cc-s5));padding:10px var(--cc-s5) 34px;gap:var(--cc-s5);background:var(--cc-accent);border:0;color:var(--cc-ink)}
+/* direction band: the poster's "→" marquee, carrying this record's own route, not slogans */
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-masthead::after {content:"ANESTHESIA RECORD　→　01 監測　→　02 病患　→　03 計畫　→　04 匯出　→";position:absolute;left:0;right:0;bottom:0;height:24px;padding:0 var(--cc-s5);display:flex;align-items:center;overflow:hidden;white-space:nowrap;background:var(--cc-ink);color:var(--cc-accent);font:800 var(--cc-fs-label)/1 var(--cc-font);letter-spacing:1.5px}
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-wordmark {border-right:2px solid var(--cc-ink);padding-right:var(--cc-s5)}
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-wordmark strong {font:900 26px/1 var(--cc-font);letter-spacing:-.8px;color:var(--cc-ink)}
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-wordmark small {font-size:var(--cc-fs-micro);font-weight:700;letter-spacing:1.5px;color:var(--cc-ink);margin-top:6px}
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-title h1 {font:900 24px/1.1 var(--cc-font);letter-spacing:3px;margin:0 0 4px;color:var(--cc-ink)}
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-title small {font-size:var(--cc-fs-micro);font-weight:700;letter-spacing:1.6px;color:var(--cc-ink)}
 :root body.eg-sheet[data-color-mode="ocean"] .sheet-tools {gap:6px}
 :root body.eg-sheet[data-color-mode="ocean"] .sheet-view-tools {gap:var(--cc-s2)}
-:root body.eg-sheet[data-color-mode="ocean"]:not(.sheet-senior) .sheet-color-choice {font-size:var(--cc-fs-label)!important;color:var(--cc-ink-2)!important;gap:6px}
-:root body.eg-sheet[data-color-mode="ocean"] .sheet-color-choice::before {width:8px;height:8px}
-:root body.eg-sheet[data-color-mode="ocean"]:not(.sheet-senior) #sheet-color-mode {font-size:var(--cc-fs-body)!important;min-height:32px;padding:4px 26px 4px 8px;border-radius:var(--cc-radius);border-color:var(--cc-field-rule);color:var(--cc-ink)!important;background:var(--cc-surface)}
-:root body.eg-sheet[data-color-mode="ocean"] #sheet-senior-toggle {font-size:var(--cc-fs-label);min-height:32px;padding:4px 10px;border-radius:var(--cc-radius);border-color:var(--cc-field-rule);color:var(--cc-ink);background:var(--cc-surface)}
-:root body.eg-sheet[data-color-mode="ocean"] #sheet-senior-toggle[aria-pressed="true"] {background:var(--cc-selected-bg);color:var(--cc-on-selected);border-color:var(--cc-selected-bg)}
-:root body.eg-sheet[data-color-mode="ocean"] .sheet-view-tools button:not(#sheet-senior-toggle) {font-size:var(--cc-fs-label);color:var(--cc-ink-2);min-height:32px;border-bottom-color:var(--cc-field-rule)}
-:root body.eg-sheet[data-color-mode="ocean"]:not(.sheet-senior) #eg-save-bar {font:var(--cc-fs-micro) var(--cc-font)!important;color:var(--cc-ink-2)!important}
-:root body.eg-sheet[data-color-mode="ocean"] #eg-save-bar .eg-label {font-size:var(--cc-fs-micro);color:var(--cc-ink-3)}
+:root body.eg-sheet[data-color-mode="ocean"]:not(.sheet-senior) .sheet-color-choice {font-size:var(--cc-fs-label)!important}
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-color-choice {color:var(--cc-ink)!important;font-weight:700;gap:6px}
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-color-choice::before {width:8px;height:8px;background:var(--cc-ink)}
+:root body.eg-sheet[data-color-mode="ocean"]:not(.sheet-senior) #sheet-color-mode {font-size:var(--cc-fs-body)!important}
+:root body.eg-sheet[data-color-mode="ocean"] #sheet-color-mode {min-height:32px;padding:4px 26px 4px 8px;border-radius:var(--cc-radius);border:1px solid var(--cc-ink);color:var(--cc-ink)!important;background:var(--cc-surface)}
+:root body.eg-sheet[data-color-mode="ocean"] #sheet-senior-toggle {font-size:var(--cc-fs-label);min-height:32px;padding:4px 10px;border-radius:var(--cc-radius);border:1px solid var(--cc-ink);color:var(--cc-ink);background:var(--cc-surface)}
+:root body.eg-sheet[data-color-mode="ocean"] #sheet-senior-toggle[aria-pressed="true"] {background:var(--cc-ink);color:var(--cc-accent);border-color:var(--cc-ink)}
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-view-tools button:not(#sheet-senior-toggle) {font-size:var(--cc-fs-label);font-weight:700;color:var(--cc-ink);min-height:32px;border-bottom:2px solid var(--cc-ink)}
+:root body.eg-sheet[data-color-mode="ocean"]:not(.sheet-senior) #eg-save-bar {font:600 var(--cc-fs-micro) var(--cc-font)!important}
+:root body.eg-sheet[data-color-mode="ocean"] #eg-save-bar {color:var(--cc-ink)!important}
+:root body.eg-sheet[data-color-mode="ocean"] #eg-save-bar :is(.eg-label,.eg-sep) {font-size:var(--cc-fs-micro);color:var(--cc-ink)}
 :root body.eg-sheet[data-color-mode="ocean"] #eg-save-bar :is(.eg-time,.eg-drive-time) {font-family:var(--cc-font);font-variant-numeric:tabular-nums}
-:root body.eg-sheet[data-color-mode="ocean"] #eg-save-bar button {font-size:var(--cc-fs-micro);border-radius:var(--cc-radius);border-color:var(--cc-field-rule);background:var(--cc-surface);color:var(--cc-ink);padding:3px 8px}
-:root body.eg-sheet[data-color-mode="ocean"] #eg-save-bar.is-error .eg-dot {background:var(--cc-danger)}
-:root body.eg-sheet[data-color-mode="ocean"] #eg-save-bar .eg-drive-time.is-stale {color:var(--cc-danger)}
+:root body.eg-sheet[data-color-mode="ocean"] #eg-save-bar .eg-dot {background:var(--cc-ink)}
+:root body.eg-sheet[data-color-mode="ocean"] #eg-save-bar button {font-size:var(--cc-fs-micro);border-radius:var(--cc-radius);border:1px solid var(--cc-ink);background:var(--cc-surface);color:var(--cc-ink);padding:3px 8px}
+/* problems on the orange field sit on a paper chip: danger on orange is only 2.10:1 */
+:root body.eg-sheet[data-color-mode="ocean"] #eg-save-bar.is-error .eg-dot {background:var(--cc-danger);box-shadow:0 0 0 2px var(--cc-surface)}
+:root body.eg-sheet[data-color-mode="ocean"] #eg-save-bar .eg-drive-time.is-stale {color:var(--cc-danger);background:var(--cc-surface);padding:1px 5px;border-radius:var(--cc-radius);font-weight:700}
+:root body.eg-sheet[data-color-mode="ocean"] :is(.sheet-masthead,.sheet-caseband) :focus-visible {outline:3px solid var(--cc-ink)!important;outline-offset:2px!important;box-shadow:0 0 0 2px var(--cc-surface)!important}
 
-/* ---- 4. Case band: patient identity is the hero --------------- */
-:root body.eg-sheet[data-color-mode="ocean"] .sheet-caseband {min-height:0;padding:12px 0 10px;background:var(--cc-surface);border-bottom:1px solid var(--cc-rule);align-items:flex-end}
-:root body.eg-sheet[data-color-mode="ocean"] .sheet-case-name {font:750 var(--cc-fs-name)/1.05 var(--cc-font);letter-spacing:-.3px;color:var(--cc-ink);background:none;padding:0;margin-right:var(--cc-s3)}
-:root body.eg-sheet[data-color-mode="ocean"] .sheet-case-id {font:500 var(--cc-fs-body)/1 var(--cc-font-code);color:var(--cc-ink-2);margin-right:var(--cc-s4);padding-bottom:3px}
-:root body.eg-sheet[data-color-mode="ocean"] .sheet-case-item {font-size:var(--cc-fs-label);line-height:1.2;color:var(--cc-ink-3);border-left:1px solid var(--cc-rule);padding:0 var(--cc-s4)}
-:root body.eg-sheet[data-color-mode="ocean"] #sheet-species {font-size:var(--cc-fs-head);color:var(--cc-ink);font-weight:600;padding-bottom:2px}
-:root body.eg-sheet[data-color-mode="ocean"] .sheet-case-item strong {font:700 var(--cc-fs-case)/1 var(--cc-font);font-variant-numeric:tabular-nums;color:var(--cc-ink);margin-left:var(--cc-s2)}
-:root body.eg-sheet[data-color-mode="ocean"] .sheet-case-item small {font-size:var(--cc-fs-label);color:var(--cc-ink-3);margin-left:3px}
-:root body.eg-sheet[data-color-mode="ocean"] .sheet-case-item.sheet-dose,:root body.eg-sheet[data-color-mode="ocean"] .sheet-case-item.sheet-dose strong {color:var(--cc-ink)}
-:root body.eg-sheet[data-color-mode="ocean"] .sheet-case-item.sheet-dose {color:var(--cc-ink-3)}
-:root body.eg-sheet[data-color-mode="ocean"] .sheet-case-actions button,:root body.eg-sheet[data-color-mode="ocean"] #sheet-summary-toggle {font-size:var(--cc-fs-label);min-height:32px;padding:5px 12px;border:1px solid var(--cc-field-rule);border-radius:var(--cc-radius);background:var(--cc-surface);color:var(--cc-ink)}
-:root body.eg-sheet[data-color-mode="ocean"] :is(.sheet-case-actions button,#sheet-summary-toggle)[aria-expanded="true"] {background:var(--cc-selected-bg);color:var(--cc-on-selected);border-color:var(--cc-selected-bg)}
+/* ---- 4. Case band: the VOYAGE block ----------------------------
+   Poster logic: a black block holds the big identifier; small labels
+   ride under it; the key figure is orange-on-black. Here the key figure
+   is the dosing weight every drug calculation uses. */
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-caseband {min-height:0;margin:0 calc(-1 * var(--cc-s5));padding:8px var(--cc-s5) 8px;background:var(--cc-accent);border:0;border-bottom:3px solid var(--cc-ink);align-items:stretch;row-gap:8px}
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-case-name {display:flex;align-items:center;font:850 var(--cc-fs-name)/1 var(--cc-font);letter-spacing:-.3px;color:var(--cc-surface);background:var(--cc-ink);padding:7px 14px;margin:0}
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-case-id {display:flex;align-items:center;font:700 var(--cc-fs-body)/1 var(--cc-font-code);color:var(--cc-accent);background:var(--cc-ink);padding:0 16px 0 2px;margin:0 var(--cc-s4) 0 0;border-left:0}
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-case-item {display:flex;align-items:center;font-size:var(--cc-fs-label);font-weight:700;line-height:1.2;color:var(--cc-ink);border-left:2px solid var(--cc-ink);padding:0 var(--cc-s4)}
+:root body.eg-sheet[data-color-mode="ocean"] #sheet-species {font-size:16px;font-weight:800;color:var(--cc-ink)}
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-case-item strong {font:850 var(--cc-fs-case)/1 var(--cc-font);font-variant-numeric:tabular-nums;color:var(--cc-ink);margin-left:var(--cc-s2)}
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-case-item small {font-size:var(--cc-fs-label);font-weight:700;color:var(--cc-ink);margin-left:3px}
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-case-item.sheet-dose {background:var(--cc-ink);color:var(--cc-surface);border-left:0;margin-left:var(--cc-s2);padding:0 16px}
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-case-item.sheet-dose strong {color:var(--cc-accent);font-size:26px}
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-case-item.sheet-dose small {color:var(--cc-surface)}
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-case-actions button,:root body.eg-sheet[data-color-mode="ocean"] #sheet-summary-toggle {align-self:center;font-size:var(--cc-fs-label);font-weight:700;min-height:32px;padding:5px 12px;border:1px solid var(--cc-ink);border-radius:var(--cc-radius);background:var(--cc-surface);color:var(--cc-ink)}
+:root body.eg-sheet[data-color-mode="ocean"] :is(.sheet-case-actions button,#sheet-summary-toggle)[aria-expanded="true"] {background:var(--cc-ink);color:var(--cc-accent);border-color:var(--cc-ink)}
 
-/* ---- 5. Index rail: a numbered table of contents -------------- */
+/* ---- 5. Index rail: "01 ——— 監測" ------------------------------
+   The poster's left list (number, rule, label) set vertically. */
 @media (min-width:761px) {
-  :root body.eg-sheet[data-color-mode="ocean"].sheet-rail .sheet-rail-nav {top:108px;left:18px;width:54px;border:0!important;border-top:3px solid var(--cc-rule-strong)!important;border-radius:0;background:var(--cc-canvas)!important}
+  :root body.eg-sheet[data-color-mode="ocean"].sheet-rail .sheet-rail-nav {top:20px;left:18px;width:56px;border:0!important;border-top:3px solid var(--cc-ink)!important;border-radius:0;background:var(--cc-canvas)!important}
 }
-:root body.eg-sheet[data-color-mode="ocean"] .sheet-rail-nav button {min-height:62px;gap:3px;padding:8px 2px 8px 6px;align-items:flex-start;background:transparent;border:0;border-bottom:1px solid var(--cc-rule);color:var(--cc-ink-2);font-size:var(--cc-fs-label);letter-spacing:.5px;text-align:left}
-:root body.eg-sheet[data-color-mode="ocean"] .sheet-rail-nav button small {font:700 15px/1 var(--cc-font);font-variant-numeric:tabular-nums;color:var(--cc-ink-3);letter-spacing:0}
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-rail-nav button {min-height:66px;gap:5px;padding:9px 4px 9px 7px;align-items:flex-start;background:var(--cc-canvas);border:0;border-bottom:1px solid var(--cc-ink-3);color:var(--cc-ink);font-size:var(--cc-fs-label);font-weight:600;letter-spacing:.5px;text-align:left}
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-rail-nav button small {display:flex;flex-direction:column;gap:5px;font:850 17px/1 var(--cc-font);font-variant-numeric:tabular-nums;color:var(--cc-ink-3);letter-spacing:0}
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-rail-nav button small::after {content:"";display:block;width:22px;height:2px;background:currentColor}
 :root body.eg-sheet[data-color-mode="ocean"] .sheet-rail-nav button:hover {background:var(--cc-surface-2)}
-:root body.eg-sheet[data-color-mode="ocean"] .sheet-rail-nav button[aria-current] {background:var(--cc-canvas)!important;color:var(--cc-ink)!important;font-weight:700;box-shadow:inset 4px 0 0 var(--cc-accent);border-color:var(--cc-rule)!important;padding-left:10px}
-:root body.eg-sheet[data-color-mode="ocean"] .sheet-rail-nav button[aria-current] small {color:var(--cc-ink)}
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-rail-nav button[aria-current] {background:var(--cc-ink)!important;color:var(--cc-surface)!important;font-weight:800;box-shadow:none;border-color:var(--cc-ink)!important}
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-rail-nav button[aria-current] small {color:var(--cc-accent)}
 
-/* ---- 6. Section running heads (index numbers match the rail) -- */
+/* ---- 6. Section heads: black block, orange number ------------- */
 :root body.eg-sheet[data-color-mode="ocean"] :is(.sheet-input-heading,.sheet-monitorbar h2)::before,
 :root body.eg-sheet[data-color-mode="ocean"] :is(.ucd-top-info,.plan-container,.bottom-export-panel)::before,
-:root body.eg-sheet[data-color-mode="ocean"] .horizontal-times-bar>div:first-child::before {font:700 var(--cc-fs-label)/1 var(--cc-font);font-variant-numeric:tabular-nums;letter-spacing:.5px;color:var(--cc-ink-3);margin-right:10px}
+:root body.eg-sheet[data-color-mode="ocean"] .horizontal-times-bar>div:first-child::before {display:inline-flex;align-items:center;font:850 17px/1 var(--cc-font);font-variant-numeric:tabular-nums;letter-spacing:0;color:var(--cc-accent);background:var(--cc-ink);padding:5px 8px;margin-right:10px}
 :root body.eg-sheet[data-color-mode="ocean"] .sheet-input-heading::before {content:"01.1"}
 :root body.eg-sheet[data-color-mode="ocean"] .horizontal-times-bar>div:first-child::before {content:"01.2"}
 :root body.eg-sheet[data-color-mode="ocean"] .sheet-monitorbar h2::before {content:"01.3"}
-:root body.eg-sheet[data-color-mode="ocean"] .ucd-top-info::before {content:"02　病患／術前資料";display:block;font-size:var(--cc-fs-head);color:var(--cc-ink);margin:0 0 var(--cc-s4)}
-:root body.eg-sheet[data-color-mode="ocean"] .plan-container::before {content:"03";display:block;margin:0 0 6px}
-:root body.eg-sheet[data-color-mode="ocean"] .bottom-export-panel::before {content:"04　匯出";margin-right:auto;align-self:center;color:var(--cc-ink)}
+:root body.eg-sheet[data-color-mode="ocean"] .ucd-top-info::before {content:"02　病患／術前資料";margin:0 0 var(--cc-s4)}
+:root body.eg-sheet[data-color-mode="ocean"] .plan-container::before {content:"03";margin:0 0 var(--cc-s3)}
+:root body.eg-sheet[data-color-mode="ocean"] .bottom-export-panel::before {content:"04　匯出";margin-right:auto;align-self:center}
 
 /* ---- 7. 01.1 本次監測: entry form ----------------------------- */
-:root body.eg-sheet[data-color-mode="ocean"] .input-panel {margin-top:var(--cc-s4);padding:0 0 var(--cc-s3);background:var(--cc-surface);border:0;border-top:2px solid var(--cc-rule-strong);border-radius:0;gap:0 var(--cc-s4);grid-template-columns:140px minmax(0,1fr)}
-:root body.eg-sheet[data-color-mode="ocean"] .sheet-input-heading {padding:10px 0;margin-bottom:var(--cc-s3);border-bottom:1px solid var(--cc-rule);font:700 var(--cc-fs-head)/1.2 var(--cc-font);letter-spacing:.5px;color:var(--cc-ink)}
+:root body.eg-sheet[data-color-mode="ocean"] .input-panel {margin-top:0;padding:0 0 var(--cc-s3);background:var(--cc-surface);border:0;border-radius:0;gap:0 var(--cc-s4);grid-template-columns:140px minmax(0,1fr)}
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-input-heading {padding:8px 0;margin-bottom:10px;border-bottom:1px solid var(--cc-rule);font:850 15px/1.2 var(--cc-font);letter-spacing:.5px;color:var(--cc-ink)}
 :root body.eg-sheet[data-color-mode="ocean"] .sheet-input-heading {justify-content:flex-start}
 :root body.eg-sheet[data-color-mode="ocean"] .sheet-input-heading span {font-size:var(--cc-fs-label);color:var(--cc-ink-3);font-weight:500;margin-left:auto}
 :root body.eg-sheet[data-color-mode="ocean"] .sheet-times {border-right:1px solid var(--cc-rule);padding-right:var(--cc-s4);gap:10px!important}
 :root body.eg-sheet[data-color-mode="ocean"] .input-group label {font:600 var(--cc-fs-label)/1.3 var(--cc-font);color:var(--cc-ink-2);margin-bottom:5px;letter-spacing:0;white-space:nowrap}
-/* field states: empty / filled / focus / readonly / disabled / invalid */
+/* field states: empty / filled / focus / readonly / disabled / invalid.
+   "invalid" follows only the app's own aria-invalid. Never :invalid/:user-invalid:
+   number inputs without a step attribute flag every decimal (12.4 kg, ISO 2.2 %) as invalid. */
 :root body.eg-sheet[data-color-mode="ocean"] :is(.input-group,.info-line,.med-table,.fluid-inputs) :is(input,select),
 :root body.eg-sheet[data-color-mode="ocean"] :is(.history-textarea,.comments-box,.plan-notes textarea) {background:var(--cc-surface-2);border:1px solid var(--cc-field-rule);border-radius:var(--cc-radius);color:var(--cc-ink);box-shadow:none}
 :root body.eg-sheet[data-color-mode="ocean"] .input-group :is(input,select) {height:40px;font:650 var(--cc-fs-value)/1 var(--cc-font);font-variant-numeric:tabular-nums}
@@ -4888,7 +4908,7 @@ body.eg-sheet.sheet-senior .sheet-rail-nav {width:88px!important}
 :root body.eg-sheet[data-color-mode="ocean"] :is(input,textarea)::placeholder {color:var(--cc-ink-3)!important;opacity:1}
 :root body.eg-sheet[data-color-mode="ocean"] input[readonly] {background:var(--cc-surface-3)!important;border-style:dashed!important;border-color:var(--cc-ink-4)!important;color:var(--cc-ink)!important;cursor:default}
 :root body.eg-sheet[data-color-mode="ocean"] :is(input,select,textarea,button):disabled {background:var(--cc-disabled-bg)!important;color:var(--cc-disabled-fg)!important;border-style:dotted!important;border-color:var(--cc-ink-4)!important;cursor:not-allowed}
-:root body.eg-sheet[data-color-mode="ocean"] :is(input,select,textarea):is([aria-invalid="true"],:user-invalid):not([data-sheet-empty="true"]) {background:var(--cc-danger-bg)!important;border:2px solid var(--cc-danger)!important;color:var(--cc-danger)!important}
+:root body.eg-sheet[data-color-mode="ocean"] :is(input,select,textarea)[aria-invalid="true"]:not([data-sheet-empty="true"]) {background:var(--cc-danger-bg)!important;border:2px solid var(--cc-danger)!important;color:var(--cc-danger)!important}
 :root body.eg-sheet[data-color-mode="ocean"]:not(.sheet-senior) .time-group input {font:700 15px var(--cc-font)!important;min-width:0;font-variant-numeric:tabular-nums;padding:4px 6px!important;background:#fff;border-color:var(--cc-ink-2);border-width:1px 1px 1px 3px;border-left-color:var(--cc-ink)}
 :root body.eg-sheet[data-color-mode="ocean"] .text-time-group input {font:600 14px var(--cc-font);font-variant-numeric:tabular-nums;height:34px;padding:4px 6px}
 /* grouping: airway/agent | respiratory | cardiovascular — rhythm by gaps and hairlines, not boxes */
@@ -4905,26 +4925,28 @@ body.eg-sheet.sheet-senior .sheet-rail-nav {width:88px!important}
 :root body.eg-sheet[data-color-mode="ocean"]:not(.sheet-senior) .drug-selector {font:500 var(--cc-fs-label) var(--cc-font)!important;min-height:32px;border-radius:var(--cc-radius);border-color:var(--cc-field-rule)!important;background:var(--cc-surface)!important;color:var(--cc-ink)!important}
 /* primary action: firm, ink-weighted, the orange edge says "this is the current step" */
 :root body.eg-sheet[data-color-mode="ocean"] .btn-panel {margin-top:var(--cc-s3)}
-:root body.eg-sheet[data-color-mode="ocean"] .btn-add {background:var(--cc-ink)!important;border:1px solid var(--cc-ink)!important;color:var(--cc-surface)!important;box-shadow:inset 0 -3px 0 var(--cc-accent)!important;border-radius:var(--cc-radius);min-height:40px;padding:0 22px;font:700 var(--cc-fs-head)/1 var(--cc-font);letter-spacing:.5px;filter:none}
-:root body.eg-sheet[data-color-mode="ocean"] .btn-add:hover {background:var(--cc-ink-2)!important;filter:none}
-:root body.eg-sheet[data-color-mode="ocean"] .btn-add:active {box-shadow:inset 0 -3px 0 var(--cc-accent-active)!important}
-:root body.eg-sheet[data-color-mode="ocean"] .btn-add:focus-visible {box-shadow:inset 0 -3px 0 var(--cc-accent),0 0 0 1px var(--cc-ink)!important}
+:root body.eg-sheet[data-color-mode="ocean"] .btn-add {background:var(--cc-accent)!important;border:2px solid var(--cc-ink)!important;color:var(--cc-ink)!important;box-shadow:none!important;border-radius:var(--cc-radius);min-height:42px;padding:0 24px;font:850 15px/1 var(--cc-font);letter-spacing:1px;filter:none}
+:root body.eg-sheet[data-color-mode="ocean"] .btn-add:hover {background:var(--cc-accent-hover)!important;filter:none}
+:root body.eg-sheet[data-color-mode="ocean"] .btn-add:active {background:var(--cc-ink)!important;color:var(--cc-accent)!important}
+:root body.eg-sheet[data-color-mode="ocean"] .btn-add:focus-visible {outline:3px solid var(--cc-ink)!important;outline-offset:2px!important;box-shadow:none!important}
 
 /* ---- 8. 01.2 anaesthesia timeline: one directional axis -------- */
 :root body.eg-sheet[data-color-mode="ocean"] .horizontal-times-bar {border:0;border-top:1px solid var(--cc-rule);border-radius:0;background:var(--cc-surface);padding:10px 0 12px;gap:0;font:500 var(--cc-fs-label) var(--cc-font);color:var(--cc-ink-2)}
-:root body.eg-sheet[data-color-mode="ocean"]:not(.sheet-senior) .horizontal-times-bar>div:first-child {align-self:end;padding-bottom:4px;font:700 var(--cc-fs-label) var(--cc-font)!important;color:var(--cc-ink)!important;letter-spacing:1px!important;margin-right:var(--cc-s4)!important;white-space:nowrap}
+:root body.eg-sheet[data-color-mode="ocean"]:not(.sheet-senior) .horizontal-times-bar>div:first-child {display:flex;align-items:center;align-self:end;font:700 var(--cc-fs-label) var(--cc-font)!important;color:var(--cc-ink)!important;letter-spacing:1px!important;margin-right:var(--cc-s4)!important;white-space:nowrap}
 @media (min-width:761px) {
   :root body.eg-sheet[data-color-mode="ocean"] .horizontal-times-bar {display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));align-items:end}
-  :root body.eg-sheet[data-color-mode="ocean"] .time-event {position:relative;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:2px 6px;padding:14px 10px 0 0}
+  :root body.eg-sheet[data-color-mode="ocean"] .time-event {position:relative;display:flex;flex-direction:row;align-items:center;flex-wrap:nowrap;white-space:nowrap;gap:5px;padding:14px 8px 0 0;min-width:0}
+  :root body.eg-sheet[data-color-mode="ocean"] .time-event input {flex:1 1 auto;min-width:0;width:auto}
   :root body.eg-sheet[data-color-mode="ocean"] .time-event::before {content:"";position:absolute;left:0;right:0;top:4px;height:2px;background:var(--cc-ink-3)}
-  :root body.eg-sheet[data-color-mode="ocean"] .time-event::after {content:"";position:absolute;left:0;top:0;width:8px;height:8px;border:2px solid var(--cc-ink);background:var(--cc-surface);border-radius:50%}
+  :root body.eg-sheet[data-color-mode="ocean"] .time-event::after {content:"";position:absolute;left:0;top:-1px;width:9px;height:12px;background:var(--cc-ink);clip-path:polygon(0 0,100% 50%,0 100%)}
+  :root body.eg-sheet[data-color-mode="ocean"] .time-event::before {background:var(--cc-ink)!important}
 }
 :root body.eg-sheet[data-color-mode="ocean"] .time-event {font:500 var(--cc-fs-label) var(--cc-font);color:var(--cc-ink-2)}
 :root body.eg-sheet[data-color-mode="ocean"] .time-event input {font:600 var(--cc-fs-body) var(--cc-font);font-variant-numeric:tabular-nums;color:var(--cc-ink);border:0;border-bottom:1px solid var(--cc-field-rule);background:transparent!important;padding:2px 0;min-height:26px}
 
 /* ---- 9. 01.3 monitor record: bar, toggles, pagination ---------- */
-:root body.eg-sheet[data-color-mode="ocean"] .sheet-monitorbar {margin-top:var(--cc-s4);padding:10px 0;border-top:2px solid var(--cc-rule-strong);border-bottom:1px solid var(--cc-rule);gap:var(--cc-s4);background:var(--cc-surface)}
-:root body.eg-sheet[data-color-mode="ocean"] .sheet-monitorbar h2 {font:700 var(--cc-fs-head)/1.2 var(--cc-font);letter-spacing:.5px;color:var(--cc-ink);border:0;padding:0}
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-monitorbar {margin-top:8px;padding:10px 0;border-top:2px solid var(--cc-rule-strong);border-bottom:1px solid var(--cc-rule);gap:var(--cc-s4);background:var(--cc-surface)}
+:root body.eg-sheet[data-color-mode="ocean"] .sheet-monitorbar h2 {display:flex;align-items:center;font:850 15px/1.2 var(--cc-font);letter-spacing:.5px;color:var(--cc-ink);border:0;padding:0}
 :root body.eg-sheet[data-color-mode="ocean"] .line-toggle-btn {font:600 var(--cc-fs-label) var(--cc-font);color:var(--cc-ink-3);background:transparent;padding:5px 8px 4px;border-bottom-width:3px;border-radius:0}
 :root body.eg-sheet[data-color-mode="ocean"] .line-toggle-btn.active {background:var(--cc-surface-3);color:var(--cc-ink)}
 /* series identity = the chart's own dataset colours (unchanged), repeated on the toggle */
@@ -4936,7 +4958,7 @@ body.eg-sheet.sheet-senior .sheet-rail-nav {width:88px!important}
 :root body.eg-sheet[data-color-mode="ocean"] .line-toggle-btn:nth-of-type(7) {border-bottom-color:red}
 :root body.eg-sheet[data-color-mode="ocean"] .line-toggle-btn:nth-of-type(8) {border-bottom-color:#d53f8c}
 :root body.eg-sheet[data-color-mode="ocean"] .page-btn {font:600 var(--cc-fs-label) var(--cc-font);min-height:32px;padding:5px 10px;border-radius:var(--cc-radius);border:1px solid var(--cc-field-rule)!important;background:var(--cc-surface)!important;color:var(--cc-ink)!important}
-:root body.eg-sheet[data-color-mode="ocean"] .page-btn.active {background:var(--cc-selected-bg)!important;color:var(--cc-on-selected)!important;border-color:var(--cc-selected-bg)!important;box-shadow:inset 0 -3px 0 var(--cc-accent)}
+:root body.eg-sheet[data-color-mode="ocean"] .page-btn.active {background:var(--cc-ink)!important;color:var(--cc-accent)!important;border-color:var(--cc-ink)!important;font-weight:800}
 
 /* ---- 10. Record table: precise print, quiet grid -------------- */
 :root body.eg-sheet[data-color-mode="ocean"] #grids-wrapper {border:0;background:var(--cc-surface)}
@@ -5002,7 +5024,6 @@ body.eg-sheet.sheet-senior .sheet-rail-nav {width:88px!important}
 
 /* ---- 15. 04 匯出 ----------------------------------------------- */
 :root body.eg-sheet[data-color-mode="ocean"] .bottom-export-panel {border-top:2px solid var(--cc-rule-strong);padding-top:var(--cc-s3);margin-top:var(--cc-s4);gap:var(--cc-s2);display:flex;align-items:center}
-:root body.eg-sheet[data-color-mode="ocean"] .bottom-export-panel::before {font-size:var(--cc-fs-head)}
 :root body.eg-sheet[data-color-mode="ocean"] .btn-export {min-height:38px;padding:0 16px;font:600 var(--cc-fs-body) var(--cc-font);border:1px solid var(--cc-field-rule);border-radius:var(--cc-radius);background:var(--cc-surface)!important;color:var(--cc-ink)!important}
 :root body.eg-sheet[data-color-mode="ocean"] .btn-export:hover {border-color:var(--cc-ink);background:var(--cc-surface-2)!important}
 :root body.eg-sheet[data-color-mode="ocean"] .btn-export-pdf {background:var(--cc-ink)!important;color:var(--cc-surface)!important;border-color:var(--cc-ink)!important}
@@ -5035,6 +5056,9 @@ body.eg-sheet.sheet-senior .sheet-rail-nav {width:88px!important}
 }
 @media (max-width:760px) {
   :root body.eg-sheet[data-color-mode="ocean"] .app-container {padding:0 12px 12px}
+  :root body.eg-sheet[data-color-mode="ocean"] :is(.sheet-masthead,.sheet-caseband) {margin:0 -12px;padding-left:12px;padding-right:12px}
+  :root body.eg-sheet[data-color-mode="ocean"] .sheet-masthead::after {padding:0 12px}
+  :root body.eg-sheet[data-color-mode="ocean"] .sheet-case-item.sheet-dose {margin-left:0}
   :root body.eg-sheet[data-color-mode="ocean"] .sheet-case-name {font-size:22px}
   :root body.eg-sheet[data-color-mode="ocean"] .sheet-case-item {padding:0 10px}
   :root body.eg-sheet[data-color-mode="ocean"] .input-panel {grid-template-columns:1fr}
