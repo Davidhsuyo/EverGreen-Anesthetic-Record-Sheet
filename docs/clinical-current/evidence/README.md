@@ -1,0 +1,1 @@
+瀏覽器實際觀察與匯出器payload。沒有正式病歷。其他主題以11個選擇器與12項computed styles抽樣，並非逐像素認證。exploration-final及resolution-matrix為最後幾何修正後數據；其他證據未涉及該4px水平留位。
