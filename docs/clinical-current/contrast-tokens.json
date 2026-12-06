@@ -1,0 +1,116 @@
+[
+  {
+    "foreground": "text",
+    "background": "surface",
+    "ratio": 14.707803234800146,
+    "minimum": 4.5
+  },
+  {
+    "foreground": "text",
+    "background": "surface-secondary",
+    "ratio": 13.302742980323636,
+    "minimum": 4.5
+  },
+  {
+    "foreground": "text",
+    "background": "selected",
+    "ratio": 12.593920068172432,
+    "minimum": 4.5
+  },
+  {
+    "foreground": "text-secondary",
+    "background": "surface",
+    "ratio": 8.642170960292278,
+    "minimum": 4.5
+  },
+  {
+    "foreground": "text-secondary",
+    "background": "surface-secondary",
+    "ratio": 7.816570377061279,
+    "minimum": 4.5
+  },
+  {
+    "foreground": "text-secondary",
+    "background": "selected",
+    "ratio": 7.40007250245763,
+    "minimum": 4.5
+  },
+  {
+    "foreground": "text-muted",
+    "background": "surface",
+    "ratio": 6.022721042721373,
+    "minimum": 4.5
+  },
+  {
+    "foreground": "text-muted",
+    "background": "surface-secondary",
+    "ratio": 5.447360750920318,
+    "minimum": 4.5
+  },
+  {
+    "foreground": "text-muted",
+    "background": "selected",
+    "ratio": 5.157103762815179,
+    "minimum": 4.5
+  },
+  {
+    "foreground": "border-strong",
+    "background": "surface",
+    "ratio": 3.6145664528895733,
+    "minimum": 3
+  },
+  {
+    "foreground": "border-strong",
+    "background": "surface-secondary",
+    "ratio": 3.269261067779267,
+    "minimum": 3
+  },
+  {
+    "foreground": "focus",
+    "background": "surface",
+    "ratio": 7.17242652575853,
+    "minimum": 3
+  },
+  {
+    "foreground": "focus",
+    "background": "surface-secondary",
+    "ratio": 6.487233007827075,
+    "minimum": 3
+  },
+  {
+    "foreground": "chart-outline",
+    "background": "surface",
+    "ratio": 11.389467653774771,
+    "minimum": 3
+  },
+  {
+    "foreground": "chart-outline",
+    "background": "surface-secondary",
+    "ratio": 10.301413369631215,
+    "minimum": 3
+  },
+  {
+    "foreground": "surface",
+    "background": "text",
+    "ratio": 14.707803234800146,
+    "minimum": 4.5
+  },
+  {
+    "foreground": "status-error",
+    "background": "status-error-surface",
+    "ratio": 5.11299726213201,
+    "minimum": 4.5
+  },
+  {
+    "foreground": "status-warning",
+    "background": "status-warning-surface",
+    "ratio": 5.325846907121727,
+    "minimum": 4.5
+  },
+  {
+    "foreground": "status-success",
+    "background": "status-success-surface",
+    "ratio": 6.505973566334483,
+    "minimum": 4.5
+  }
+]
