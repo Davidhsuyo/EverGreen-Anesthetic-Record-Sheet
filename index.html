@@ -4635,7 +4635,7 @@ function loadFromJSON(event) {
   body.eg-sheet:not([data-color-mode="earth"]) :is(.plan-block-body,.chart-wrapper,.comments-section) {background:var(--eg-field);color:var(--eg-text)}
   body.eg-sheet:not([data-color-mode="earth"]) .eg-clinician-popover {background:var(--eg-field);color:var(--eg-text)}
   body.eg-sheet:not([data-color-mode="earth"]) .record-table td {color:var(--eg-text)!important}
-  body.eg-sheet:not([data-color-mode="earth"]) :is(.btn-add,.btn-export-pdf,.sheet-rail-nav button[aria-current],.eg-wt-basis-btn.active) {background:var(--eg-text)!important;color:var(--eg-field)!important;border-color:var(--eg-text)!important}
+  body.eg-sheet:not([data-color-mode="earth"]) :where(.btn-add,.btn-export-pdf,.sheet-rail-nav button[aria-current],.eg-wt-basis-btn.active) {background:var(--eg-text)!important;color:var(--eg-field)!important;border-color:var(--eg-text)!important}
   body.eg-sheet:not([data-color-mode="earth"]) :is(.page-btn,.btn-export:not(.btn-export-pdf)) {background:var(--eg-field)!important;color:var(--eg-text)!important}
   body.eg-sheet:not([data-color-mode="earth"]) :is(#eg-restore,#eg-version-history,#eg-history-confirm) .box {background:var(--eg-field);color:var(--eg-text);border:1px solid var(--eg-rule)}
   body.eg-sheet:not([data-color-mode="earth"]) :is(#eg-restore,#eg-version-history,#eg-history-confirm) :is(.meta,.when,.reason,.list-empty) {color:var(--eg-muted)}
@@ -4644,6 +4644,26 @@ function loadFromJSON(event) {
   body.eg-sheet[data-color-mode="dark"] canvas {background:#ffffff!important}
   body.eg-sheet[data-color-mode="contrast"] :is(input,select,textarea,button,td,th,[contenteditable]) {border-color:#555!important}
 }
+</style>
+
+<style id="eg-classic-colors">
+@media screen {
+  body.eg-sheet[data-color-mode="classic"] {--eg-outer:#d1d5db;--eg-field:#ffffff;--eg-paper:#ffffff;--eg-panel:#edf2f7;--eg-rule:#a0aec0;--eg-muted:#4a5568;--eg-text:#1a202c}
+  body.eg-sheet[data-color-mode="classic"] .input-panel {background:#ffffff;border-left-color:#2b6cb0}
+  body.eg-sheet[data-color-mode="classic"] .btn-add {background:#2b6cb0!important;border-color:#2b6cb0!important;color:#ffffff!important}
+  body.eg-sheet[data-color-mode="classic"] .btn-add:hover {background:#2c5282!important}
+  body.eg-sheet[data-color-mode="classic"] .btn-export-pdf {background:#276749!important;border-color:#276749!important;color:#ffffff!important}
+  body.eg-sheet[data-color-mode="classic"] :is(.page-btn.active,.eg-wt-basis-btn.active,.sheet-rail-nav button[aria-current]) {background:#2b6cb0!important;color:#ffffff!important;border-color:#2b6cb0!important}
+  body.eg-sheet[data-color-mode="classic"] .sheet-rail-nav button[aria-current] small {color:#ffffff}
+  body.eg-sheet[data-color-mode="classic"] .plan-block-header {background:#ebf8ff!important;color:#2c5282}
+  body.eg-sheet[data-color-mode="classic"] .time-group input {background:#fffaf0;border-color:#f6ad55}
+  body.eg-sheet[data-color-mode="classic"] .med-table .calc-result {background:#f0fff4!important;color:#276749!important}
+  body.eg-sheet[data-color-mode="classic"] .eg-dose-wt-badge {background:#fefcbf;color:#744210}
+  body.eg-sheet #eg-color-toast:not([hidden]) {position:fixed;right:20px;bottom:20px;z-index:10000;display:flex;align-items:center;gap:16px;max-width:calc(100vw - 40px);padding:13px 16px;border-radius:5px;background:var(--eg-text,#3d342b);color:var(--eg-field,#fffdf6);box-shadow:0 4px 20px #0003;font-size:16px;line-height:1.6}
+  body.eg-sheet #eg-color-toast span {color:inherit;font-size:inherit!important}
+  body.eg-sheet #eg-color-toast button {background:transparent;color:inherit;border:0;min-height:36px;min-width:36px;font-size:24px;cursor:pointer;padding:0}
+}
+@media print {#eg-color-toast {display:none!important}}
 </style>
 <script id="eg-earth-ui">(() => {
   const byId=id=>document.getElementById(id);
@@ -4657,7 +4677,7 @@ function loadFromJSON(event) {
     document.body.classList.add('eg-sheet','sheet-rail');
     const app=document.querySelector('.app-container');
     const masthead=document.createElement('header');masthead.className='sheet-masthead';
-    masthead.innerHTML='<div class="sheet-wordmark"><strong>Evergreen</strong><small>長青動物醫院</small></div><div class="sheet-title"><h1>麻醉紀錄</h1><small>ANESTHESIA RECORD</small></div><div class="sheet-tools"><div class="sheet-view-tools"><label class="sheet-color-choice" for="sheet-color-mode">配色<select id="sheet-color-mode" aria-label="顏色模式"><option value="earth">大地</option><option value="white">清爽白</option><option value="blue">霧藍</option><option value="sage">鼠尾草綠</option><option value="lavender">柔紫</option><option value="rose">暖玫瑰</option><option value="dark">深色</option><option value="contrast">高對比</option></select></label><button type="button" id="sheet-senior-toggle" aria-pressed="false" aria-haspopup="dialog">長輩模式：關</button><button type="button" id="sheet-rail-toggle" aria-pressed="true" aria-controls="sheet-rail-nav">隱藏側欄</button></div><div id="sheet-save"></div></div>';
+    masthead.innerHTML='<div class="sheet-wordmark"><strong>Evergreen</strong><small>長青動物醫院</small></div><div class="sheet-title"><h1>麻醉紀錄</h1><small>ANESTHESIA RECORD</small></div><div class="sheet-tools"><div class="sheet-view-tools"><label class="sheet-color-choice" for="sheet-color-mode">配色<select id="sheet-color-mode" aria-label="顏色模式"><option value="earth">大地</option><option value="classic">經典原版</option><option value="white">清爽白</option><option value="blue">霧藍</option><option value="sage">鼠尾草綠</option><option value="lavender">柔紫</option><option value="rose">暖玫瑰</option><option value="dark">深色</option><option value="contrast">高對比</option></select></label><button type="button" id="sheet-senior-toggle" aria-pressed="false" aria-haspopup="dialog">長輩模式：關</button><button type="button" id="sheet-rail-toggle" aria-pressed="true" aria-controls="sheet-rail-nav">隱藏側欄</button></div><div id="sheet-save"></div></div>';
     const seniorToggle=masthead.querySelector('#sheet-senior-toggle');
     const seniorKey='eg-anes-ui-senior-v2';
     const setSenior=enabled=>{
@@ -4671,7 +4691,7 @@ function loadFromJSON(event) {
     const caseband=document.createElement('section');caseband.className='sheet-caseband';caseband.id='sheet-animal-summary';caseband.setAttribute('aria-label','病患與體重');
     caseband.innerHTML='<strong class="sheet-case-name" id="sheet-name">—</strong><span class="sheet-case-id" id="sheet-id">—</span><span class="sheet-case-item" id="sheet-species">—</span><span class="sheet-case-item">Actual<strong id="sheet-actual">—</strong><small>kg</small></span><span class="sheet-case-item sheet-dose">Bolus/Plan<strong id="sheet-dose">—</strong><small id="sheet-basis">kg · Dosing</small></span><div class="sheet-case-actions"><button type="button" id="sheet-patient" aria-expanded="false">病患／術前資料</button><button type="button" id="sheet-plan" aria-expanded="false">麻醉計畫</button><button type="button" id="sheet-export">匯出</button></div><button type="button" id="sheet-summary-toggle" aria-expanded="false" aria-controls="sheet-patient-details">展開動物資訊</button>';
     app.prepend(masthead,caseband);
-    const colorModes=['earth','white','blue','sage','lavender','rose','dark','contrast'];
+    const colorModes=['earth','classic','white','blue','sage','lavender','rose','dark','contrast'];
     const colorKey='eg-anes-ui-color-mode';
     const colorSelect=byId('sheet-color-mode');
     const setColorMode=value=>{
@@ -4682,9 +4702,25 @@ function loadFromJSON(event) {
     let savedColor='earth';
     try { savedColor=localStorage.getItem(colorKey)||'earth'; } catch {}
     setColorMode(savedColor);
+    const colorToast=document.createElement('div');
+    colorToast.id='eg-color-toast';colorToast.hidden=true;
+    colorToast.setAttribute('role','status');colorToast.setAttribute('aria-live','polite');
+    colorToast.innerHTML='<span></span><button type="button" aria-label="關閉配色提示">×</button>';
+    document.body.append(colorToast);
+    let colorToastTimer=null;
+    let classicQuipIndex=0;
+    const classicQuips=['介面更新了，你的審美決定還原備份。','你不是不適應新版，你只是跟舊版有交情。','新版還在自我介紹，你已經點了回到上一頁。','熟悉的配色回來了，肌肉記憶可以停止抗議。','別人追求新功能，你追求一切照舊。'];
+    const hideColorToast=()=>{clearTimeout(colorToastTimer);colorToast.hidden=true;};
+    colorToast.querySelector('button').addEventListener('click',hideColorToast);
     colorSelect.addEventListener('change',()=>{
+      hideColorToast();
       setColorMode(colorSelect.value);
       try { localStorage.setItem(colorKey,colorSelect.value); } catch {}
+      if(colorSelect.value==='classic') {
+        colorToast.querySelector('span').textContent=classicQuips[classicQuipIndex++%classicQuips.length];
+        colorToast.hidden=false;
+        colorToastTimer=setTimeout(hideColorToast,5000);
+      }
     });
     document.querySelector('.ucd-top-info').id='sheet-patient-details';
     byId('sheet-summary-toggle').addEventListener('click',()=>{
