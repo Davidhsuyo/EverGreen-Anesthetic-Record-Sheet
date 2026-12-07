@@ -5076,7 +5076,7 @@ body.eg-sheet:not([data-color-mode="ocean"]) .cc-idstrip {display:none!important
 <style id="eg-signature-themes">
 @media screen {
 /* ============================================================
-   EVERGREEN signature themes — 夜航 dark · 瑞士 white · 病歷簿 paper · 藍圖 linen ·
+   EVERGREEN signature themes (+ 洋流 carry-through, section D) — 夜航 dark · 瑞士 white · 病歷簿 paper · 藍圖 linen ·
    孔版 warmgray · 鉛字 coolgray · 幾何 greige · 機台 softgray · 典藏 parchment · 夜班 dimgray
    Same token contract as CLINICAL CURRENT (洋流). Screen only; every selector is scoped
    to one of these ten data-color-mode values. Print, data, calculations, exports untouched.
@@ -6007,6 +6007,267 @@ body.eg-sheet:not([data-color-mode="ocean"]) .cc-idstrip {display:none!important
   :root body.eg-sheet[data-color-mode="dimgray"] .time-event::after {width:10px;height:10px;top:1px;clip-path:none;border-radius:50%;background:var(--cc-accent)}
 }
 :root body.eg-sheet[data-color-mode="dimgray"] .record-table tr:first-child td {background:var(--cc-surface-3)}
+/* ============================================================
+   D. CARRY-THROUGH — the key visual of each theme continues past the first screen:
+   03 plan sub-blocks · plan table heads · plan notes · monitor Time rows · chart frame ·
+   comments / bolus · page buttons · 04 export bar.
+   Same slots in every theme, so no section falls back to the generic look.
+   Plan sub-block numbers (X.1–X.5) are generated in gen.py from each theme's section mark.
+   ============================================================ */
+
+/* ---------- 洋流 ocean: orange field, black block, "→" route ---------- */
+:root body.eg-sheet[data-color-mode="ocean"] .plan-container .plan-block {border-top:3px solid var(--cc-ink)}
+:root body.eg-sheet[data-color-mode="ocean"] .plan-container .plan-block-header {background:var(--cc-ink)!important;color:var(--cc-surface)!important;padding:6px 10px!important;margin-bottom:6px}
+:root body.eg-sheet[data-color-mode="ocean"] .plan-container .plan-block-header>span:first-child {color:var(--cc-surface);font-weight:800;letter-spacing:.5px}
+:root body.eg-sheet[data-color-mode="ocean"] .plan-container .plan-block-header>span:first-child::after {content:"　→";color:var(--cc-accent);font-weight:900}
+:root body.eg-sheet[data-color-mode="ocean"] .plan-container .med-table th {border-bottom:2px solid var(--cc-accent);color:var(--cc-ink)}
+:root body.eg-sheet[data-color-mode="ocean"] .plan-container .plan-notes {border-top:0;border-left:4px solid var(--cc-accent);background:var(--cc-surface-2)}
+:root body.eg-sheet[data-color-mode="ocean"] .record-table tr:first-child td {background:var(--cc-ink);color:var(--cc-accent)!important;border-bottom:0}
+:root body.eg-sheet[data-color-mode="ocean"] .record-table tr:first-child td.row-header {background:var(--cc-ink)!important;color:var(--cc-surface)!important}
+:root body.eg-sheet[data-color-mode="ocean"] .chart-wrapper {border-top:3px solid var(--cc-ink);border-bottom:3px solid var(--cc-ink)}
+:root body.eg-sheet[data-color-mode="ocean"] .comments-title {display:inline-block;background:var(--cc-ink);color:var(--cc-accent);padding:3px 8px;font-weight:800;letter-spacing:.5px}
+:root body.eg-sheet[data-color-mode="ocean"] .bolus-record-table th {border-bottom-color:var(--cc-accent)}
+:root body.eg-sheet[data-color-mode="ocean"] .bottom-export-panel {border-top:6px solid var(--cc-accent)}
+:root body.eg-sheet[data-color-mode="ocean"] .btn-export-pdf {background:var(--cc-accent)!important;color:var(--cc-ink)!important;border-color:var(--cc-ink)!important;font-weight:800}
+:root body.eg-sheet[data-color-mode="ocean"] .btn-export-pdf:hover {background:var(--cc-accent-hover)!important}
+
+/* ---------- 夜航 dark: cockpit — outlined code tags, cyan readouts, tick tape ---------- */
+:root body.eg-sheet[data-color-mode="dark"] .plan-container .plan-block {border:1px solid var(--cc-rule);border-left:2px solid var(--cc-accent);background:var(--cc-surface);padding:0 10px 8px;margin-bottom:10px}
+:root body.eg-sheet[data-color-mode="dark"] .plan-container .plan-block-header {background:transparent!important;color:var(--cc-ink)!important;border-bottom:1px dashed var(--cc-rule)}
+:root body.eg-sheet[data-color-mode="dark"] .plan-container .med-table th {text-transform:uppercase;letter-spacing:1px;font-size:var(--cc-fs-micro);color:var(--cc-ink-3);border-bottom:0;background:repeating-linear-gradient(90deg,var(--cc-accent) 0 1px,transparent 1px 8px) bottom/100% 4px no-repeat}
+:root body.eg-sheet[data-color-mode="dark"] .plan-container .plan-notes {background:#05090d;border:1px solid var(--cc-rule);color:var(--cc-accent)}
+:root body.eg-sheet[data-color-mode="dark"] .chart-wrapper {border:1px solid var(--cc-rule);box-shadow:inset 0 0 0 1px #04070b,0 0 0 1px #49d3ee33}
+:root body.eg-sheet[data-color-mode="dark"] .comments-title::before {content:"LOG";display:inline-block;margin-right:8px;padding:1px 5px;border:1px solid var(--cc-accent);color:var(--cc-accent);font:700 10px/1.4 var(--cc-font-code);letter-spacing:1px}
+:root body.eg-sheet[data-color-mode="dark"] .bolus-section .comments-title::before {content:"BOLUS"}
+:root body.eg-sheet[data-color-mode="dark"] .comments-box.comments-box {background:#05090d;color:var(--cc-accent);border-color:var(--cc-rule)}
+:root body.eg-sheet[data-color-mode="dark"] .bolus-record-table th {text-transform:uppercase;letter-spacing:1px;font-size:var(--cc-fs-micro);color:var(--cc-ink-3);border-bottom:1px solid var(--cc-accent)}
+:root body.eg-sheet[data-color-mode="dark"] .bottom-export-panel {border-top:1px solid var(--cc-accent);background:repeating-linear-gradient(90deg,var(--cc-accent) 0 1px,transparent 1px 12px) top/100% 5px no-repeat}
+:root body.eg-sheet[data-color-mode="dark"] .btn-export {background:var(--cc-surface)!important;color:var(--cc-ink)!important;border-color:var(--cc-rule)!important}
+:root body.eg-sheet[data-color-mode="dark"] .btn-export-pdf {background:var(--cc-accent)!important;color:#04070b!important;border-color:var(--cc-accent)!important;font-weight:800}
+:root body.eg-sheet[data-color-mode="dark"] .btn-export-pdf:hover {background:var(--cc-accent-hover)!important}
+
+/* ---------- 瑞士 white: grid, black rules, decimal numbering, one cobalt ---------- */
+:root body.eg-sheet[data-color-mode="white"] .plan-container .plan-block {border-top:4px solid var(--cc-ink);margin-bottom:var(--cc-s5)}
+:root body.eg-sheet[data-color-mode="white"] .plan-container .plan-block-header {background:transparent!important;color:var(--cc-ink)!important;padding:10px 0 6px!important}
+:root body.eg-sheet[data-color-mode="white"] .plan-container .plan-block-header>span:first-child {font-size:16px;font-weight:700;letter-spacing:-.2px}
+:root body.eg-sheet[data-color-mode="white"] .plan-container .med-table th {color:var(--cc-ink);font-weight:700;border-bottom:2px solid var(--cc-ink)}
+:root body.eg-sheet[data-color-mode="white"] .plan-container .plan-notes {border-top:1px solid var(--cc-ink);background:transparent}
+:root body.eg-sheet[data-color-mode="white"] .chart-wrapper {border-top:4px solid var(--cc-ink);border-bottom:1px solid var(--cc-ink)}
+:root body.eg-sheet[data-color-mode="white"] .comments-title {font-size:16px;font-weight:700;border-top:4px solid var(--cc-ink);padding-top:6px}
+:root body.eg-sheet[data-color-mode="white"] .comments-box.comments-box {border:0;border-top:1px solid var(--cc-ink);border-bottom:1px solid var(--cc-ink);border-radius:0}
+:root body.eg-sheet[data-color-mode="white"] .bolus-record-table th {color:var(--cc-ink);font-weight:700;border-bottom:2px solid var(--cc-ink)}
+:root body.eg-sheet[data-color-mode="white"] .bottom-export-panel {border-top:8px solid var(--cc-ink)}
+:root body.eg-sheet[data-color-mode="white"] .btn-export {background:var(--cc-surface)!important;color:var(--cc-ink)!important;border:2px solid var(--cc-ink)!important;border-radius:0;font-weight:700}
+:root body.eg-sheet[data-color-mode="white"] .btn-export-pdf {background:var(--cc-accent)!important;color:#fff!important;border-color:var(--cc-accent)!important}
+:root body.eg-sheet[data-color-mode="white"] .btn-export-pdf:hover {background:var(--cc-accent-hover)!important}
+
+/* ---------- 病歷簿 paper: printed ledger, boxed letters, ruled lines, pen ink, stamp ---------- */
+:root body.eg-sheet[data-color-mode="paper"] .plan-container .plan-block {border-top:3px double var(--cc-ink-3);margin-bottom:var(--cc-s4)}
+:root body.eg-sheet[data-color-mode="paper"] .plan-container .plan-block-header {background:transparent!important;color:var(--cc-ink)!important;padding:8px 0 4px!important}
+:root body.eg-sheet[data-color-mode="paper"] .plan-container .plan-block-header>span:first-child {letter-spacing:2px;font-weight:700}
+:root body.eg-sheet[data-color-mode="paper"] .plan-container .med-table th {font-size:var(--cc-fs-micro);letter-spacing:1px;color:var(--cc-ink-3);border-bottom:3px double var(--cc-ink-3)}
+:root body.eg-sheet[data-color-mode="paper"] .plan-container .plan-notes,:root body.eg-sheet[data-color-mode="paper"] .comments-box.comments-box {--pp-lh:22px;border:0;border-left:3px double #b98a68;border-radius:0;padding-left:12px;line-height:var(--pp-lh)!important;color:var(--cc-accent);
+  background:var(--cc-filled) repeating-linear-gradient(to bottom,transparent 0 calc(var(--pp-lh) - 1px),var(--cc-rule) calc(var(--pp-lh) - 1px) var(--pp-lh)) local;background-origin:content-box;background-clip:padding-box}
+:root body.eg-sheet[data-color-mode="paper"].sheet-senior .plan-container .plan-notes,:root body.eg-sheet[data-color-mode="paper"].sheet-senior .comments-box.comments-box {--pp-lh:32px}
+:root body.eg-sheet[data-color-mode="paper"] .record-table tr:first-child td {border-bottom:3px double var(--cc-ink-3)}
+:root body.eg-sheet[data-color-mode="paper"] .chart-wrapper {border-left:3px double #b98a68;border-top:1px solid var(--cc-ink-3);border-bottom:1px solid var(--cc-ink-3)}
+:root body.eg-sheet[data-color-mode="paper"] .comments-title {letter-spacing:2px}
+:root body.eg-sheet[data-color-mode="paper"] .comments-title::before {content:"記";display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-right:8px;border:1.5px solid var(--cc-ink);font-size:12px;font-weight:800}
+:root body.eg-sheet[data-color-mode="paper"] .bolus-section .comments-title::before {content:"藥"}
+:root body.eg-sheet[data-color-mode="paper"] .bolus-record-table th {font-size:var(--cc-fs-micro);letter-spacing:1px;color:var(--cc-ink-3);border-bottom:3px double var(--cc-ink-3)}
+:root body.eg-sheet[data-color-mode="paper"] .bottom-export-panel {border-top:3px double var(--cc-ink-3)}
+:root body.eg-sheet[data-color-mode="paper"] .btn-export {background:transparent!important;color:var(--cc-ink)!important;border:1px solid var(--cc-ink-3)!important;border-radius:1px}
+:root body.eg-sheet[data-color-mode="paper"] .btn-export-pdf {color:var(--cc-accent)!important;border:2px solid var(--cc-accent)!important;outline:1px solid var(--cc-accent);outline-offset:2px;font-weight:800;letter-spacing:2px;transform:rotate(-1deg)}
+:root body.eg-sheet[data-color-mode="paper"] .btn-export-pdf:hover {background:#f3e7dc!important}
+
+/* ---------- 藍圖 linen: Prussian blue, title-block cells, DET. callouts, dimension lines ---------- */
+:root body.eg-sheet[data-color-mode="linen"] .plan-container .plan-block {border:1px solid var(--cc-accent);margin-bottom:var(--cc-s3);background:var(--cc-surface)}
+:root body.eg-sheet[data-color-mode="linen"] .plan-container .plan-block-header {background:var(--cc-surface-3)!important;color:var(--cc-accent)!important;border-bottom:1px solid var(--cc-accent);padding:6px 10px!important}
+:root body.eg-sheet[data-color-mode="linen"] .plan-container .plan-block-header>span:first-child {font-weight:700;letter-spacing:.5px}
+:root body.eg-sheet[data-color-mode="linen"] .plan-container .plan-block-body {padding:0 10px 8px}
+:root body.eg-sheet[data-color-mode="linen"] .plan-container .med-table th {color:var(--cc-accent);border-bottom:0;background:linear-gradient(var(--cc-accent),var(--cc-accent)) left bottom/1px 7px no-repeat,linear-gradient(var(--cc-accent),var(--cc-accent)) right bottom/1px 7px no-repeat,linear-gradient(var(--cc-accent),var(--cc-accent)) center bottom 3px/100% 1px no-repeat}
+:root body.eg-sheet[data-color-mode="linen"] .plan-container .plan-notes {border:1px dashed var(--cc-accent);background:transparent}
+:root body.eg-sheet[data-color-mode="linen"] .record-table tr:first-child td {background:var(--cc-accent);color:#fff!important;border-bottom:0}
+:root body.eg-sheet[data-color-mode="linen"] .record-table tr:first-child td.row-header {background:var(--cc-accent)!important;color:#fff!important}
+:root body.eg-sheet[data-color-mode="linen"] .chart-wrapper {border:1px solid var(--cc-accent);outline:1px solid var(--cc-accent);outline-offset:3px;margin:4px}
+:root body.eg-sheet[data-color-mode="linen"] .comments-title::before {content:"NOTE";display:inline-block;margin-right:8px;padding:0 6px;border:1px solid var(--cc-accent);border-radius:9px;color:var(--cc-accent);font:700 10px/16px var(--cc-font-code)}
+:root body.eg-sheet[data-color-mode="linen"] .bolus-section .comments-title::before {content:"DOSE"}
+:root body.eg-sheet[data-color-mode="linen"] .comments-box.comments-box {border:1px solid var(--cc-accent);border-radius:0}
+:root body.eg-sheet[data-color-mode="linen"] .bolus-record-table th {color:var(--cc-accent);border-bottom:1px solid var(--cc-accent)}
+:root body.eg-sheet[data-color-mode="linen"] .bottom-export-panel {border:1px solid var(--cc-accent);padding:var(--cc-s3);background:var(--cc-surface)}
+:root body.eg-sheet[data-color-mode="linen"] .btn-export {background:var(--cc-surface)!important;color:var(--cc-accent)!important;border:1px solid var(--cc-accent)!important;border-radius:0}
+:root body.eg-sheet[data-color-mode="linen"] .btn-export-pdf {background:var(--cc-accent)!important;color:#fff!important}
+:root body.eg-sheet[data-color-mode="linen"] .btn-export-pdf:hover {background:var(--cc-accent-hover)!important}
+
+/* ---------- 孔版 warmgray: pink + blue ink, off-register shadows, halftone dots ---------- */
+:root body.eg-sheet[data-color-mode="warmgray"] .plan-container .plan-block {margin-bottom:var(--cc-s4);border:0}
+:root body.eg-sheet[data-color-mode="warmgray"] .plan-container .plan-block-header {background:var(--cc-accent)!important;color:var(--cc-ink)!important;padding:6px 10px!important;box-shadow:3px 3px 0 #0078bf;margin:0 3px 8px 0}
+:root body.eg-sheet[data-color-mode="warmgray"] .plan-container .plan-block-header>span:first-child {font-weight:800}
+:root body.eg-sheet[data-color-mode="warmgray"] .plan-container .med-table th {color:var(--cc-ink);border-bottom:0;background:radial-gradient(circle,#0078bf 1.2px,transparent 1.6px) bottom left/6px 6px repeat-x}
+:root body.eg-sheet[data-color-mode="warmgray"] .plan-container .plan-notes {border:1.5px solid var(--cc-ink);box-shadow:3px 3px 0 var(--cc-accent);background:var(--cc-filled)}
+:root body.eg-sheet[data-color-mode="warmgray"] .record-table tr:first-child td {background:var(--cc-accent);color:var(--cc-ink)!important}
+:root body.eg-sheet[data-color-mode="warmgray"] .record-table tr:first-child td.row-header {background:var(--cc-accent)!important;color:var(--cc-ink)!important}
+:root body.eg-sheet[data-color-mode="warmgray"] .chart-wrapper {border:2px solid var(--cc-ink);box-shadow:5px 5px 0 #0078bf;margin:0 5px 9px 0}
+:root body.eg-sheet[data-color-mode="warmgray"] .comments-title {display:inline-block;background:#0078bf;color:#fff;padding:2px 8px;box-shadow:2px 2px 0 var(--cc-accent);font-weight:800}
+:root body.eg-sheet[data-color-mode="warmgray"] .comments-box.comments-box {border:1.5px solid var(--cc-ink);box-shadow:3px 3px 0 #0078bf}
+:root body.eg-sheet[data-color-mode="warmgray"] .bolus-record-table th {border-bottom:0;background:radial-gradient(circle,var(--cc-accent) 1.2px,transparent 1.6px) bottom left/6px 6px repeat-x}
+:root body.eg-sheet[data-color-mode="warmgray"] .bottom-export-panel {border-top:0;background:radial-gradient(circle,var(--cc-accent) 1.4px,transparent 1.8px) top left/7px 7px repeat-x;padding-top:var(--cc-s4)}
+:root body.eg-sheet[data-color-mode="warmgray"] .btn-export {background:var(--cc-surface)!important;color:var(--cc-ink)!important;border:1.5px solid var(--cc-ink)!important;box-shadow:2px 2px 0 #0078bf}
+:root body.eg-sheet[data-color-mode="warmgray"] .btn-export-pdf {background:var(--cc-accent)!important;box-shadow:3px 3px 0 #0078bf;font-weight:800}
+:root body.eg-sheet[data-color-mode="warmgray"] .btn-export-pdf:hover {background:var(--cc-accent-hover)!important}
+
+/* ---------- 鉛字 coolgray: type only — weight, size, rules, slashes; no colour ---------- */
+:root body.eg-sheet[data-color-mode="coolgray"] .plan-container .plan-block {border-top:0;margin-bottom:var(--cc-s5)}
+:root body.eg-sheet[data-color-mode="coolgray"] .plan-container .plan-block-header {background:transparent!important;color:var(--cc-ink)!important;padding:6px 0!important;border-bottom:3px solid var(--cc-ink)}
+:root body.eg-sheet[data-color-mode="coolgray"] .plan-container .plan-block-header>span:first-child {font-size:18px;font-weight:800;letter-spacing:-.3px}
+:root body.eg-sheet[data-color-mode="coolgray"] .plan-container .plan-block-header>span:first-child::before {content:"—— ";font-weight:400}
+:root body.eg-sheet[data-color-mode="coolgray"] .plan-container .med-table th {font-size:var(--cc-fs-micro);text-transform:uppercase;letter-spacing:1.5px;color:var(--cc-ink-3);border-bottom:1px solid var(--cc-ink)}
+:root body.eg-sheet[data-color-mode="coolgray"] .plan-container .plan-notes {border:0;border-bottom:1px dotted var(--cc-ink-3);background:transparent}
+:root body.eg-sheet[data-color-mode="coolgray"] .record-table tr:first-child td {background:transparent;font-weight:800}
+:root body.eg-sheet[data-color-mode="coolgray"] .chart-wrapper {border-top:3px solid var(--cc-ink);border-bottom:1px solid var(--cc-ink);background:transparent}
+:root body.eg-sheet[data-color-mode="coolgray"] .comments-title {font-size:16px;font-weight:800}
+:root body.eg-sheet[data-color-mode="coolgray"] .comments-title::before {content:"—— ";font-weight:400}
+:root body.eg-sheet[data-color-mode="coolgray"] .bolus-record-table th {text-transform:uppercase;letter-spacing:1.5px;font-size:var(--cc-fs-micro);border-bottom:1px solid var(--cc-ink)}
+:root body.eg-sheet[data-color-mode="coolgray"] .bottom-export-panel {border-top:3px solid var(--cc-ink)}
+:root body.eg-sheet[data-color-mode="coolgray"] .btn-export {background:transparent!important;color:var(--cc-ink)!important;border:0!important;border-bottom:2px solid var(--cc-ink)!important;border-radius:0;font-weight:700}
+:root body.eg-sheet[data-color-mode="coolgray"] .btn-export+.btn-export::before {content:"/";margin:0 12px 0 -8px;font-weight:300;color:var(--cc-ink-3)}
+:root body.eg-sheet[data-color-mode="coolgray"] .btn-export-pdf {background:var(--cc-ink)!important;color:var(--cc-surface)!important;border:0!important;padding:0 18px}
+
+/* ---------- 幾何 greige: violet field, black wedge, slanted tabs, cut corners ---------- */
+:root body.eg-sheet[data-color-mode="greige"] .plan-container .plan-block {border-top:0;margin-bottom:var(--cc-s4)}
+:root body.eg-sheet[data-color-mode="greige"] .plan-container .plan-block-header {background:linear-gradient(105deg,var(--cc-accent) 0 260px,transparent 261px)!important;color:#fff!important;padding:6px 10px!important;border-bottom:3px solid var(--cc-ink)}
+:root body.eg-sheet[data-color-mode="greige"] .plan-container .plan-block-header>span:first-child {color:#fff;font-weight:800;letter-spacing:.5px}
+:root body.eg-sheet[data-color-mode="greige"] .plan-container .med-table th {color:var(--cc-ink);border-bottom:3px solid var(--cc-accent)}
+:root body.eg-sheet[data-color-mode="greige"] .plan-container .plan-notes {border:0;border-left:6px solid var(--cc-ink);background:var(--cc-filled)}
+:root body.eg-sheet[data-color-mode="greige"] .record-table tr:first-child td {background:var(--cc-accent);color:#fff!important;border-bottom:0}
+:root body.eg-sheet[data-color-mode="greige"] .record-table tr:first-child td.row-header {background:var(--cc-ink)!important;color:#fff!important}
+:root body.eg-sheet[data-color-mode="greige"] .chart-wrapper {border-top:4px solid var(--cc-accent);background:linear-gradient(135deg,var(--cc-ink) 0 18px,transparent 18px) no-repeat,var(--cc-surface)}
+:root body.eg-sheet[data-color-mode="greige"] .comments-title {display:inline-block;background:var(--cc-ink);color:#fff;padding:3px 18px 3px 10px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%);font-weight:800}
+:root body.eg-sheet[data-color-mode="greige"] .comments-box.comments-box {border:0;border-left:6px solid var(--cc-accent)}
+:root body.eg-sheet[data-color-mode="greige"] .bolus-record-table th {border-bottom:3px solid var(--cc-accent)}
+:root body.eg-sheet[data-color-mode="greige"] .bottom-export-panel {border-top:4px solid var(--cc-ink);background:linear-gradient(105deg,transparent 0 calc(100% - 160px),var(--cc-accent) calc(100% - 159px)) top/100% 4px no-repeat}
+:root body.eg-sheet[data-color-mode="greige"] .btn-export {background:var(--cc-surface)!important;color:var(--cc-ink)!important;border:2px solid var(--cc-ink)!important;border-radius:0}
+:root body.eg-sheet[data-color-mode="greige"] .btn-export-pdf {background:linear-gradient(135deg,transparent 0 9px,var(--cc-accent) 9px)!important;background-color:transparent!important;color:#fff!important;border:0!important;font-weight:800}
+:root body.eg-sheet[data-color-mode="greige"] .btn-export-pdf:hover {background:linear-gradient(135deg,transparent 0 9px,var(--cc-accent-hover) 9px)!important}
+
+/* ---------- 機台 softgray: graphite plates, screws, engraved labels, recessed LCD, keys ---------- */
+:root body.eg-sheet[data-color-mode="softgray"] .plan-container .plan-block {border:1px solid var(--cc-rule);border-radius:var(--cc-radius);background:var(--cc-surface);margin-bottom:var(--cc-s3);box-shadow:inset 0 1px 0 #ffffff80}
+:root body.eg-sheet[data-color-mode="softgray"] .plan-container .plan-block-header {background:#2b2e33 radial-gradient(circle at 8px 50%,#7e8388 2px,transparent 2.5px) no-repeat!important;color:#e7e9e4!important;padding:6px 10px 6px 20px!important;border-radius:var(--cc-radius) var(--cc-radius) 0 0}
+:root body.eg-sheet[data-color-mode="softgray"] .plan-container .plan-block-header>span:first-child {color:#e7e9e4;text-transform:uppercase;letter-spacing:1.5px;font-size:var(--cc-fs-label);font-weight:700;text-shadow:0 -1px 0 #000}
+:root body.eg-sheet[data-color-mode="softgray"] .plan-container .plan-block-body {padding:6px 10px 10px}
+:root body.eg-sheet[data-color-mode="softgray"] .plan-container .med-table th {text-transform:uppercase;letter-spacing:1px;font-size:var(--cc-fs-micro);color:var(--cc-ink-3);text-shadow:0 1px 0 #ffffffa0;border-bottom:1px solid var(--cc-ink-4)}
+:root body.eg-sheet[data-color-mode="softgray"] .plan-container .plan-notes,:root body.eg-sheet[data-color-mode="softgray"] .comments-box.comments-box {background:var(--cc-filled);border:1px solid var(--cc-ink-4);border-radius:var(--cc-radius);box-shadow:inset 0 1px 3px #0000004d;font-family:var(--cc-font-code)}
+:root body.eg-sheet[data-color-mode="softgray"] .record-table tr:first-child td {background:var(--cc-filled);box-shadow:inset 0 1px 2px #00000033}
+:root body.eg-sheet[data-color-mode="softgray"] .record-table tr:first-child td.row-header {background:#2b2e33!important;color:#e7e9e4!important}
+:root body.eg-sheet[data-color-mode="softgray"] .chart-wrapper {border:6px solid #2b2e33;border-radius:4px;box-shadow:inset 0 2px 6px #00000059}
+:root body.eg-sheet[data-color-mode="softgray"] .comments-title {display:inline-block;background:#2b2e33;color:#e7e9e4;padding:3px 10px;border-radius:2px;text-transform:uppercase;letter-spacing:1.5px;font-size:var(--cc-fs-micro);font-weight:700}
+:root body.eg-sheet[data-color-mode="softgray"] .bolus-record-table th {text-transform:uppercase;letter-spacing:1px;font-size:var(--cc-fs-micro);color:var(--cc-ink-3);border-bottom:1px solid var(--cc-ink-4)}
+:root body.eg-sheet[data-color-mode="softgray"] .bottom-export-panel {border-top:6px solid #2b2e33;padding-top:var(--cc-s3)}
+:root body.eg-sheet[data-color-mode="softgray"] .btn-export-pdf {background:#2b2e33!important;color:#e7e9e4!important;border-color:#000!important;box-shadow:inset 0 1px 0 #ffffff30,0 2px 0 #000!important}
+:root body.eg-sheet[data-color-mode="softgray"] .btn-export-pdf:active {box-shadow:inset 0 2px 4px #000!important;transform:translateY(1px)}
+
+/* ---------- 典藏 parchment: catalogue card — serif, roman sub-numbers, double gilt rules ---------- */
+:root body.eg-sheet[data-color-mode="parchment"] .plan-container .plan-block {border-top:3px double var(--cc-accent);margin-bottom:var(--cc-s4)}
+:root body.eg-sheet[data-color-mode="parchment"] .plan-container .plan-block-header {background:transparent!important;color:var(--cc-accent)!important;padding:8px 0 4px!important;border-bottom:1px solid var(--cc-gilt)}
+:root body.eg-sheet[data-color-mode="parchment"] .plan-container .plan-block-header>span:first-child {font:italic 700 15px var(--cc-serif);color:var(--cc-accent)}
+:root body.eg-sheet[data-color-mode="parchment"] .plan-container .med-table th {font:600 var(--cc-fs-label) var(--cc-serif);font-variant:small-caps;letter-spacing:.5px;color:var(--cc-ink-2);border-bottom:3px double var(--cc-gilt)}
+:root body.eg-sheet[data-color-mode="parchment"] .plan-container .plan-notes {border:0;border-left:2px solid var(--cc-gilt);background:transparent;font-family:var(--cc-serif);font-style:italic}
+:root body.eg-sheet[data-color-mode="parchment"] .record-table tr:first-child td {color:var(--cc-accent)!important;background:var(--cc-surface-2)}
+:root body.eg-sheet[data-color-mode="parchment"] .chart-wrapper {border-top:3px double var(--cc-gilt);border-bottom:3px double var(--cc-gilt)}
+:root body.eg-sheet[data-color-mode="parchment"] .comments-title {font:italic 700 15px var(--cc-serif);color:var(--cc-accent);border-bottom:1px solid var(--cc-gilt);padding-bottom:4px}
+:root body.eg-sheet[data-color-mode="parchment"] .comments-box.comments-box {font-family:var(--cc-serif);border-color:var(--cc-gilt)}
+:root body.eg-sheet[data-color-mode="parchment"] .bolus-record-table th {font:600 var(--cc-fs-label) var(--cc-serif);font-variant:small-caps;border-bottom:3px double var(--cc-gilt)}
+:root body.eg-sheet[data-color-mode="parchment"] .bottom-export-panel {border-top:3px double var(--cc-accent)}
+:root body.eg-sheet[data-color-mode="parchment"] .btn-export {background:transparent!important;color:var(--cc-accent)!important;border:1px solid var(--cc-accent)!important;font-family:var(--cc-serif)}
+:root body.eg-sheet[data-color-mode="parchment"] .btn-export-pdf {background:var(--cc-accent)!important;color:var(--cc-surface)!important;box-shadow:inset 0 0 0 2px var(--cc-accent),inset 0 0 0 3px var(--cc-gilt)}
+:root body.eg-sheet[data-color-mode="parchment"] .btn-export-pdf:hover {background:var(--cc-accent-hover)!important}
+
+/* ---------- 夜班 dimgray: low light — soft rounded panels, pills, one dusk accent ---------- */
+:root body.eg-sheet[data-color-mode="dimgray"] .plan-container .plan-block {border:0;border-radius:12px;background:var(--cc-surface);padding:4px 12px 10px;margin-bottom:var(--cc-s3)}
+:root body.eg-sheet[data-color-mode="dimgray"] .plan-container .plan-block-header {background:transparent!important;color:var(--cc-ink)!important;padding:8px 0 6px!important}
+:root body.eg-sheet[data-color-mode="dimgray"] .plan-container .plan-block-header>span:first-child {display:inline-flex;align-items:center;gap:8px;font-weight:700}
+:root body.eg-sheet[data-color-mode="dimgray"] .plan-container .plan-block-header>span:first-child::before {content:"";width:8px;height:8px;border-radius:50%;background:var(--cc-accent);order:-1}
+:root body.eg-sheet[data-color-mode="dimgray"] .plan-container .med-table th {color:var(--cc-ink-2);border-bottom:1px solid var(--cc-rule)}
+:root body.eg-sheet[data-color-mode="dimgray"] .plan-container .plan-notes,:root body.eg-sheet[data-color-mode="dimgray"] .comments-box.comments-box {border:0;border-radius:10px;background:var(--cc-surface-2)}
+:root body.eg-sheet[data-color-mode="dimgray"] .record-table tr:first-child td {background:#bfcbcf}
+:root body.eg-sheet[data-color-mode="dimgray"] .record-table tr:first-child td.row-header {background:#bfcbcf!important}
+:root body.eg-sheet[data-color-mode="dimgray"] .chart-wrapper {border:0;border-radius:12px;overflow:hidden;margin:6px 0}
+:root body.eg-sheet[data-color-mode="dimgray"] .comments-title {display:inline-flex;align-items:center;gap:6px;background:var(--cc-surface);border-radius:999px;padding:3px 12px}
+:root body.eg-sheet[data-color-mode="dimgray"] .bolus-record-table th {border-bottom:1px solid var(--cc-rule)}
+:root body.eg-sheet[data-color-mode="dimgray"] .bottom-export-panel {border-top:0;background:var(--cc-surface);border-radius:14px;padding:var(--cc-s3)}
+:root body.eg-sheet[data-color-mode="dimgray"] .btn-export {border-radius:999px!important;background:var(--cc-surface-2)!important;color:var(--cc-ink)!important;border:1px solid var(--cc-rule)!important}
+:root body.eg-sheet[data-color-mode="dimgray"] .btn-export-pdf {background:var(--cc-accent)!important;color:#e4e7e0!important;border-color:var(--cc-accent)!important}
+:root body.eg-sheet[data-color-mode="dimgray"] .btn-export-pdf:hover {background:var(--cc-accent-hover)!important}
+
+:root body.eg-sheet[data-color-mode="ocean"] .plan-container #plan-blocks-wrapper>.plan-block .plan-block-header>span:first-child::before {color:var(--cc-accent);font-weight:900;margin-right:10px}
+:root body.eg-sheet[data-color-mode="ocean"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(1) .plan-block-header>span:first-child::before {content:"03.1"}
+:root body.eg-sheet[data-color-mode="ocean"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(2) .plan-block-header>span:first-child::before {content:"03.2"}
+:root body.eg-sheet[data-color-mode="ocean"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(3) .plan-block-header>span:first-child::before {content:"03.3"}
+:root body.eg-sheet[data-color-mode="ocean"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(4) .plan-block-header>span:first-child::before {content:"03.4"}
+:root body.eg-sheet[data-color-mode="ocean"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(5) .plan-block-header>span:first-child::before {content:"03.5"}
+
+:root body.eg-sheet[data-color-mode="dark"] .plan-container #plan-blocks-wrapper>.plan-block .plan-block-header>span:first-child::before {display:inline-block;margin-right:10px;padding:1px 6px;border:1px solid var(--cc-accent);color:var(--cc-accent);font:700 10px/1.4 var(--cc-font-code);letter-spacing:1px}
+:root body.eg-sheet[data-color-mode="dark"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(1) .plan-block-header>span:first-child::before {content:"PRE"}
+:root body.eg-sheet[data-color-mode="dark"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(2) .plan-block-header>span:first-child::before {content:"IND"}
+:root body.eg-sheet[data-color-mode="dark"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(3) .plan-block-header>span:first-child::before {content:"ANL"}
+:root body.eg-sheet[data-color-mode="dark"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(4) .plan-block-header>span:first-child::before {content:"ABX"}
+:root body.eg-sheet[data-color-mode="dark"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(5) .plan-block-header>span:first-child::before {content:"CRI"}
+
+:root body.eg-sheet[data-color-mode="white"] .plan-container #plan-blocks-wrapper>.plan-block .plan-block-header>span:first-child::before {color:var(--cc-accent);font-weight:700;margin-right:12px}
+:root body.eg-sheet[data-color-mode="white"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(1) .plan-block-header>span:first-child::before {content:"3.1"}
+:root body.eg-sheet[data-color-mode="white"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(2) .plan-block-header>span:first-child::before {content:"3.2"}
+:root body.eg-sheet[data-color-mode="white"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(3) .plan-block-header>span:first-child::before {content:"3.3"}
+:root body.eg-sheet[data-color-mode="white"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(4) .plan-block-header>span:first-child::before {content:"3.4"}
+:root body.eg-sheet[data-color-mode="white"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(5) .plan-block-header>span:first-child::before {content:"3.5"}
+
+:root body.eg-sheet[data-color-mode="paper"] .plan-container #plan-blocks-wrapper>.plan-block .plan-block-header>span:first-child::before {display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:20px;margin-right:10px;border:1.5px solid var(--cc-ink);font-size:11px;font-weight:800;letter-spacing:0}
+:root body.eg-sheet[data-color-mode="paper"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(1) .plan-block-header>span:first-child::before {content:"E1"}
+:root body.eg-sheet[data-color-mode="paper"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(2) .plan-block-header>span:first-child::before {content:"E2"}
+:root body.eg-sheet[data-color-mode="paper"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(3) .plan-block-header>span:first-child::before {content:"E3"}
+:root body.eg-sheet[data-color-mode="paper"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(4) .plan-block-header>span:first-child::before {content:"E4"}
+:root body.eg-sheet[data-color-mode="paper"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(5) .plan-block-header>span:first-child::before {content:"E5"}
+
+:root body.eg-sheet[data-color-mode="linen"] .plan-container #plan-blocks-wrapper>.plan-block .plan-block-header>span:first-child::before {display:inline-block;margin-right:10px;padding:0 7px;border:1px solid var(--cc-accent);border-radius:9px;font:700 10px/16px var(--cc-font-code);color:var(--cc-accent);letter-spacing:0}
+:root body.eg-sheet[data-color-mode="linen"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(1) .plan-block-header>span:first-child::before {content:"DET 1"}
+:root body.eg-sheet[data-color-mode="linen"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(2) .plan-block-header>span:first-child::before {content:"DET 2"}
+:root body.eg-sheet[data-color-mode="linen"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(3) .plan-block-header>span:first-child::before {content:"DET 3"}
+:root body.eg-sheet[data-color-mode="linen"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(4) .plan-block-header>span:first-child::before {content:"DET 4"}
+:root body.eg-sheet[data-color-mode="linen"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(5) .plan-block-header>span:first-child::before {content:"DET 5"}
+
+:root body.eg-sheet[data-color-mode="warmgray"] .plan-container #plan-blocks-wrapper>.plan-block .plan-block-header>span:first-child::before {display:inline-block;margin-right:10px;padding:0 6px;background:#0078bf;color:#fff;font-weight:800}
+:root body.eg-sheet[data-color-mode="warmgray"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(1) .plan-block-header>span:first-child::before {content:"5.1"}
+:root body.eg-sheet[data-color-mode="warmgray"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(2) .plan-block-header>span:first-child::before {content:"5.2"}
+:root body.eg-sheet[data-color-mode="warmgray"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(3) .plan-block-header>span:first-child::before {content:"5.3"}
+:root body.eg-sheet[data-color-mode="warmgray"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(4) .plan-block-header>span:first-child::before {content:"5.4"}
+:root body.eg-sheet[data-color-mode="warmgray"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(5) .plan-block-header>span:first-child::before {content:"5.5"}
+
+:root body.eg-sheet[data-color-mode="greige"] .plan-container #plan-blocks-wrapper>.plan-block .plan-block-header>span:first-child::before {margin-right:10px;color:#fff;font-weight:900}
+:root body.eg-sheet[data-color-mode="greige"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(1) .plan-block-header>span:first-child::before {content:"05.1"}
+:root body.eg-sheet[data-color-mode="greige"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(2) .plan-block-header>span:first-child::before {content:"05.2"}
+:root body.eg-sheet[data-color-mode="greige"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(3) .plan-block-header>span:first-child::before {content:"05.3"}
+:root body.eg-sheet[data-color-mode="greige"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(4) .plan-block-header>span:first-child::before {content:"05.4"}
+:root body.eg-sheet[data-color-mode="greige"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(5) .plan-block-header>span:first-child::before {content:"05.5"}
+
+:root body.eg-sheet[data-color-mode="softgray"] .plan-container #plan-blocks-wrapper>.plan-block .plan-block-header>span:first-child::before {display:inline-block;margin-right:10px;padding:0 5px;border:1px solid #7e8388;color:#e7e9e4;font:700 10px/1.5 var(--cc-font-code);letter-spacing:1px;text-shadow:none}
+:root body.eg-sheet[data-color-mode="softgray"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(1) .plan-block-header>span:first-child::before {content:"CH-5A"}
+:root body.eg-sheet[data-color-mode="softgray"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(2) .plan-block-header>span:first-child::before {content:"CH-5B"}
+:root body.eg-sheet[data-color-mode="softgray"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(3) .plan-block-header>span:first-child::before {content:"CH-5C"}
+:root body.eg-sheet[data-color-mode="softgray"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(4) .plan-block-header>span:first-child::before {content:"CH-5D"}
+:root body.eg-sheet[data-color-mode="softgray"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(5) .plan-block-header>span:first-child::before {content:"CH-5E"}
+
+:root body.eg-sheet[data-color-mode="parchment"] .plan-container #plan-blocks-wrapper>.plan-block .plan-block-header>span:first-child::before {margin-right:8px;font:italic 400 15px var(--cc-serif);color:var(--cc-ink-2)}
+:root body.eg-sheet[data-color-mode="parchment"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(1) .plan-block-header>span:first-child::before {content:"i."}
+:root body.eg-sheet[data-color-mode="parchment"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(2) .plan-block-header>span:first-child::before {content:"ii."}
+:root body.eg-sheet[data-color-mode="parchment"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(3) .plan-block-header>span:first-child::before {content:"iii."}
+:root body.eg-sheet[data-color-mode="parchment"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(4) .plan-block-header>span:first-child::before {content:"iv."}
+:root body.eg-sheet[data-color-mode="parchment"] .plan-container #plan-blocks-wrapper>.plan-block:nth-child(5) .plan-block-header>span:first-child::before {content:"v."}
+
+:root body.eg-sheet[data-color-mode="dark"].sheet-senior :is(.plan-container #plan-blocks-wrapper>.plan-block .plan-block-header>span:first-child,.comments-title)::before,
+:root body.eg-sheet[data-color-mode="paper"].sheet-senior :is(.plan-container #plan-blocks-wrapper>.plan-block .plan-block-header>span:first-child,.comments-title)::before,
+:root body.eg-sheet[data-color-mode="linen"].sheet-senior :is(.plan-container #plan-blocks-wrapper>.plan-block .plan-block-header>span:first-child,.comments-title)::before,
+:root body.eg-sheet[data-color-mode="softgray"].sheet-senior :is(.plan-container #plan-blocks-wrapper>.plan-block .plan-block-header>span:first-child,.comments-title)::before,
+:root body.eg-sheet[data-color-mode="parchment"].sheet-senior :is(.plan-container #plan-blocks-wrapper>.plan-block .plan-block-header>span:first-child,.comments-title)::before {font-size:16px!important;line-height:1.4!important}
+:root body.eg-sheet[data-color-mode="paper"].sheet-senior :is(.plan-container #plan-blocks-wrapper>.plan-block .plan-block-header>span:first-child,.comments-title)::before {width:auto!important;min-width:28px!important;height:28px!important;padding:0 4px!important}
 
 }
 </style>
