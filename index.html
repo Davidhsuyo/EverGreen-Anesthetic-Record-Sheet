@@ -6271,5 +6271,142 @@ body.eg-sheet:not([data-color-mode="ocean"]) .cc-idstrip {display:none!important
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once:true });
 })();
 </script>
+<style id="eg-print-layout">
+/* ===== PRINT LAYOUT v1 — PDF export only (window.print). Screen, data, CSV/JSON untouched. =====
+   L1  the anesthesia plan may break between its sub-blocks (each sub-block still stays whole),
+       so the header page is no longer half empty.
+   L2  monitoring pages 2–8 with no data at all are not printed (marked by the script below).
+   L3  grid values never break inside a number or unit: long values are set smaller instead
+       (data-pfit, set by the script below).
+   L5  every sheet carries the patient line and "第 N / M 頁" in the top page margin
+       (@page margin boxes, Chrome 131+; older Chrome simply prints without it).
+   L6  empty fields print blank: no grey placeholder hints, no "--:--", no picker icons. */
+@media print {
+  body .plan-container {break-inside:auto}
+  body .plan-header-global {break-after:avoid}
+  body #plan-blocks-wrapper > .plan-block {break-inside:avoid}
+
+  body .page-view.eg-print-empty {display:none!important}
+
+  body .record-table .data-cell {word-break:normal;overflow-wrap:anywhere}  /* "anywhere" only if a single token is still wider than the cell at 8px */
+  body .record-table .data-cell[data-pfit="10"] {font-size:10px!important;line-height:1.05!important}
+  body .record-table .data-cell[data-pfit="9"] {font-size:9px!important;line-height:1.05!important}
+  body .record-table .data-cell[data-pfit="8"] {font-size:8px!important;line-height:1.05!important}
+
+  body ::placeholder {visibility:hidden!important;color:transparent!important}
+  body [data-placeholder]:empty::before {content:none!important}
+  body .eg-print-blank::-webkit-datetime-edit {visibility:hidden!important}
+  body input::-webkit-calendar-picker-indicator {display:none!important}
+}
+</style>
+<script id="eg-print-layout-js">
+(() => {
+  // Print-only helpers. Everything set here is removed again on afterprint; nothing is saved.
+  // Grid cell width in the A3-landscape print layout: (400mm content ≈ 1511px − row header − borders) / 30 ≈ 47px.
+  // 46px keeps a 1px margin for rounding; tests/clinical-current/print_layout.js checks the real width stays ≥ 47.
+  const PRINT_CELL_W = 46;
+  const FITS = [11, 10, 9, 8];   // 8px (≈6pt on A3) is the smallest that stays readable on paper
+  let measure = null;
+
+  function tokenWidth(text, px) {
+    if (!measure) measure = document.createElement('canvas').getContext('2d');
+    measure.font = `700 ${px}px "Helvetica Neue", Arial, sans-serif`;
+    return Math.max(0, ...text.split(/\s+/).filter(Boolean).map(t => measure.measureText(t).width));
+  }
+
+  // Values with no break opportunity that are too wide even at 8px (e.g. "Dobu5ug/kg/min") get
+  // temporary <wbr> after "/", "+", "=", "," so they wrap between units, never inside a number.
+  // <wbr> adds no text: textContent (what the app saves) is unchanged, and afterprint restores the nodes.
+  const BREAK_AFTER = /([\/+=,])/;
+  const restored = new Map();
+  function addBreaks(cell, px, room) {
+    restored.set(cell, [...cell.childNodes].map(n => n.cloneNode(true)));
+    const walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+    const texts = [];
+    while (walker.nextNode()) texts.push(walker.currentNode);
+    texts.forEach(t => {
+      const frag = document.createDocumentFragment();
+      t.data.split(/(\s+)/).forEach(token => {
+        if (!token) return;
+        if (/^\s+$/.test(token) || tokenWidth(token, px) <= room) { frag.appendChild(document.createTextNode(token)); return; }
+        token.split(BREAK_AFTER).forEach(part => {
+          if (!part) return;
+          frag.appendChild(document.createTextNode(part));
+          if (part.length === 1 && BREAK_AFTER.test(part)) frag.appendChild(document.createElement('wbr'));
+        });
+      });
+      t.parentNode.replaceChild(frag, t);
+    });
+  }
+
+  function fitCells() {
+    document.querySelectorAll('.record-table .data-cell').forEach(cell => {
+      const text = (cell.textContent || '').trim();
+      if (!text) return;
+      const pad = (parseFloat(cell.style.paddingLeft) || 0) + (parseFloat(cell.style.paddingRight) || 0);
+      const room = PRINT_CELL_W - pad;
+      let px = FITS.find(f => tokenWidth(text, f) <= room);
+      if (!px) {
+        const segments = text.split(/\s+/).flatMap(t => t.split(/(?<=[\/+=,])/)).join(' ');
+        // 9px unless 8px keeps more whole tokens (e.g. "F3ug/kg/h" stays on one line at 8px)
+        const broken = f => text.split(/\s+/).filter(t => tokenWidth(t, f) > room).length;
+        px = (tokenWidth(segments, 9) <= room && broken(9) <= broken(8)) ? 9 : 8;
+        addBreaks(cell, px, room);
+      }
+      if (px < 11) cell.setAttribute('data-pfit', String(px));
+    });
+  }
+
+  function markEmptyPages() {
+    document.querySelectorAll('.page-view').forEach(pv => {
+      if (pv.classList.contains('page-1')) return;
+      const hasCell = [...pv.querySelectorAll('.data-cell')].some(c => (c.textContent || '').trim() !== '');
+      const comments = pv.querySelector('.comments-box');
+      const hasComment = !!(comments && comments.value.trim());
+      const tbody = pv.querySelector('tbody[id^="bolus-tbody-"]');
+      const hasBolus = !!(tbody && tbody.rows.length);
+      if (!hasCell && !hasComment && !hasBolus) pv.classList.add('eg-print-empty');
+    });
+  }
+
+  function markBlankInputs() {
+    document.querySelectorAll('input[type="time"],input[type="date"],input[type="datetime-local"]').forEach(el => {
+      if (!el.value) el.classList.add('eg-print-blank');
+    });
+  }
+
+  const cssString = s => '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/[\r\n]+/g, ' ') + '"';
+  function runningHeader() {
+    const val = id => { const el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; };
+    const sp = document.getElementById('patient-species');
+    const species = sp && sp.value && sp.selectedIndex >= 0 ? sp.options[sp.selectedIndex].text.trim() : '';
+    const wt = val('patient-weight');
+    const parts = [val('patient-id'), val('patient-name'), species, wt ? wt + ' kg' : '', val('patient-date')].filter(Boolean);
+    const style = document.createElement('style');
+    style.id = 'eg-print-running';
+    style.textContent = '@media print{@page{' +
+      (parts.length ? '@top-left{content:' + cssString(parts.join('　·　')) + ';font:700 9pt Arial,sans-serif;color:#000;vertical-align:bottom;padding-bottom:1.5mm}' : '') +
+      '@top-right{content:"第 " counter(page) " / " counter(pages) " 頁";font:9pt Arial,sans-serif;color:#000;vertical-align:bottom;padding-bottom:1.5mm}}}';
+    document.head.appendChild(style);
+  }
+
+  function cleanup() {
+    restored.forEach((nodes, cell) => cell.replaceChildren(...nodes));
+    restored.clear();
+    document.querySelectorAll('[data-pfit]').forEach(el => el.removeAttribute('data-pfit'));
+    document.querySelectorAll('.eg-print-empty').forEach(el => el.classList.remove('eg-print-empty'));
+    document.querySelectorAll('.eg-print-blank').forEach(el => el.classList.remove('eg-print-blank'));
+    const s = document.getElementById('eg-print-running');
+    if (s) s.remove();
+  }
+
+  window.addEventListener('beforeprint', () => {
+    cleanup();
+    try { fitCells(); markEmptyPages(); markBlankInputs(); runningHeader(); }
+    catch (e) { console.warn('[print-layout]', e); }
+  });
+  window.addEventListener('afterprint', cleanup);
+})();
+</script>
 </body>
 </html>

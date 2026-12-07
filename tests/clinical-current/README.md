@@ -31,6 +31,10 @@ node harness.js after.html    pa print ocean,earth,contrast
 node theme_switch.js after.html
 # 7. 病患識別條：未填/填入後的內容、切換模式移除與重建、列印隱藏、不改動病患欄位
 node idstrip.js after.html
+# 9. PDF 輸出版面：短手術／40 筆長手術／多開空白頁三種情境印成 A3 PDF。
+#    檢查列印格寬 ≥ 47px、afterprint 後無殘留標記、格子 DOM 不變、無 console error；
+#    頁數與各頁內容請用 pdfinfo / pdftotext / pdftoppm 比對新舊版
+node print_layout.js after.html out_print
 ```
 
 其他主題的像素比對：分別以 baseline.html 與 after.html 執行 `shots` 再逐張比較。存檔列的即時時鐘（約 x 1270–1350、y 85–100 @1600）每次都會不同，應排除。
